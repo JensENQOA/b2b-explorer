@@ -33,14 +33,12 @@
   section[hidden]{display:none}
 
   .tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
-  .tile{border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;min-height:300px;border:1.5px solid}
-  .tile .arrow{font-size:56px;line-height:1;font-weight:700}
-  .tile .signal{font-size:20px;font-weight:700}
+  .tile{border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;min-height:280px;border:1px solid var(--line);background:var(--card)}
+  .tile .arrow{font-size:56px;line-height:1;font-weight:700;color:#4A5568}
+  .tile .signal{font-size:20px;font-weight:700;color:var(--navy)}
+  .tile .signal small{display:block;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
   .tile .name{font-size:17px;font-weight:700;color:var(--navy)}
   .tile .text{font-size:14px;line-height:1.45;flex:1}
-  .dots{display:flex;gap:14px;font-size:14px;font-weight:700}
-  .dots span{display:flex;align-items:center;gap:5px}
-  .dot{width:10px;height:10px;border-radius:50%;display:inline-block}
 
   .row2{display:flex;gap:18px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 24px;display:flex;flex-direction:column;gap:12px}
@@ -53,12 +51,12 @@
   .tile .moved{font-size:13px;font-weight:600;color:#4A5568;margin-top:-4px}
 
   .table{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
-  .tr{display:grid;grid-template-columns:2.2fr 3.4fr 1.1fr 1.4fr 1.1fr 0.6fr 1fr;gap:12px;padding:10px 20px;border-top:1px solid #E6EAF0;font-size:15px;align-items:center;min-width:900px}
+  .tr{display:grid;grid-template-columns:2fr 3fr 1fr 1.2fr 1fr 0.6fr 2.4fr;gap:12px;padding:10px 20px;border-top:1px solid #E6EAF0;font-size:15px;align-items:center;min-width:900px}
   .tr.head{background:var(--navy);color:#fff;font-size:14px;font-weight:700;border-top:0;padding:12px 20px}
   .tr .sector{font-weight:700;color:var(--navy)}
   .tr .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
   .tr .arr{text-align:center;font-size:20px;font-weight:700}
-  .tr .light{font-weight:700}
+  .tr .ctx{font-size:14px;color:var(--body)}
   .note{font-size:14px;color:var(--muted)}
 
   .method{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
@@ -112,9 +110,8 @@
       </div>
       <div class="card howto">
         <h2>How to read it</h2>
-        <p><b>Arrows</b> (always grey) show which way the latest number moved: ↑ up, → flat, ↓ down.</p>
-        <p><b>Colours</b> show what the level means for furnishing demand: <span style="color:#1F7A4A;font-weight:700">● Positive</span>, <span style="color:#8A5F00;font-weight:700">● Watch</span>, <span style="color:#B23A33;font-weight:700">● Negative</span>.</p>
-        <p>A number can move down and still be positive (for example a PMI falling from 54 to 53 is still growth). Dots count each sector's indicators per colour.</p>
+        <p><b>Arrows</b> show which way the latest number moved: ↑ up, → flat, ↓ down.</p>
+        <p><b>Our reading</b> (Expanding, Flat, Mixed, Softening, Contracting) is a judgement that sums up the sector's indicators. The underlying numbers and comparisons are on the Indicators tab, so you can form your own view.</p>
         <a href="#indicators" data-goto="indicators" style="font-size:14px;font-weight:600">See all indicators →</a>
       </div>
     </div>
@@ -123,15 +120,15 @@
   <section id="indicators" hidden>
     <h1>Indicator lights</h1>
     <div class="table" style="margin-top:18px">
-      <div class="tr head"><span>Sector</span><span>Indicator</span><span>Region</span><span>Period</span><span style="text-align:right">Latest</span><span style="text-align:center">Moved</span><span>For demand</span></div>
+      <div class="tr head"><span>Sector</span><span>Indicator</span><span>Region</span><span>Period</span><span style="text-align:right">Latest</span><span style="text-align:center">Moved</span><span>Context</span></div>
       <div id="rows"></div>
     </div>
-    <p class="note">"Moved" shows only the direction of the latest change. "For demand" shows whether the reading is positive, worth watching or negative for furnishing demand. Rising bankruptcies, for example, move up but are negative.</p>
+    <p class="note">"Moved" shows the direction of the latest change. "Context" gives a comparison that helps read the number: the growth line for PMIs (50), the change on a year earlier, or the previous reading. No colours or scores are added on top.</p>
   </section>
 
   <section id="methodology" hidden>
     <h1>Methodology</h1>
-    <p class="lead" style="max-width:820px;margin-top:12px">Monthly business surveys give the first read, official statistics confirm levels a few weeks later. Where indicators agree a sector is Expanding or Contracting; where they disagree it is Mixed.</p>
+    <p class="lead" style="max-width:820px;margin-top:12px">Monthly business surveys give the first read, official statistics confirm levels a few weeks later. Our reading per sector is a judgement: where the indicators point the same way we call it Expanding or Contracting, where they point different ways we call it Mixed or Softening. The numbers behind it are always shown on the Indicators tab.</p>
     <div class="method" id="method" style="margin-top:18px"></div>
   </section>
   <section id="sources" hidden>
@@ -144,39 +141,38 @@
 <script>
 /* ==========================================================
    DATA — edit this block when new figures arrive.
-   tone: 'good' (green), 'neutral' (amber), 'bad' (red)
    arrow: '↑', '→' or '↓'
    ========================================================== */
 const DATA = {
   asOf: '2 Dec 2026',
   summary: 'Offices are still the most dynamic sector and residential construction the weakest; hotels are flat, cafés mixed and small retail softening.',
   sectors: [
-    { name: 'Residential construction', signal: 'Contracting', arrow: '↓', tone: 'bad', g: 0, a: 1, r: 2,
+    { name: 'Residential construction', signal: 'Contracting', arrow: '↓',
       text: 'Euro-area building fell at its fastest pace since April; US permits are the lowest since 2020, even though starts bounced in October.' },
-    { name: 'Independent hotels', signal: 'Flat', arrow: '→', tone: 'neutral', g: 1, a: 1, r: 0,
+    { name: 'Independent hotels', signal: 'Flat', arrow: '→',
       text: 'Global arrivals were flat in H1 and EU guest nights rose modestly. No newer release yet.' },
-    { name: 'Offices & staff areas', signal: 'Expanding', arrow: '↑', tone: 'good', g: 3, a: 0, r: 0,
+    { name: 'Offices & staff areas', signal: 'Expanding', arrow: '↑',
       text: 'Business activity still growing, though global momentum eased in October; US office attendance at post-pandemic highs.' },
-    { name: 'Cafés & restaurants', signal: 'Mixed', arrow: '→', tone: 'neutral', g: 1, a: 0, r: 1,
+    { name: 'Cafés & restaurants', signal: 'Mixed', arrow: '→',
       text: 'US restaurant spending flat in October once inflation is removed; fewer new EU hospitality businesses opened.' },
-    { name: 'Small independent retail', signal: 'Softening', arrow: '↓', tone: 'neutral', g: 0, a: 2, r: 1,
+    { name: 'Small independent retail', signal: 'Softening', arrow: '↓',
       text: 'EU retail volumes fell in September and US business applications dropped; EU bankruptcies remain high.' }
   ],
-  // [sector, indicator, region, period, latest value, arrow, tone]
+  // [sector, indicator, region, period, latest value, arrow, context]
   indicators: [
-    ['Residential construction', 'Construction PMI (total activity)', 'Euro area', 'Oct 2026', '42.5', '↓', 'bad'],
-    ['', 'Housing starts (annual rate)', 'US', 'Oct 2026', '1,309k', '↑', 'neutral'],
-    ['', 'Building permits (annual rate)', 'US', 'Oct 2026', '1,295k', '↓', 'bad'],
-    ['Independent hotels', 'International tourist arrivals', 'Global', 'H1 2026', '+0.4%', '→', 'neutral'],
-    ['', 'Nights in tourist accommodation', 'EU', 'H1 2026', '1,321m', '↑', 'good'],
-    ['Offices & staff areas', 'Global composite PMI', 'Global', 'Oct 2026', '53.2', '↓', 'good'],
-    ['', 'Composite PMI (flash)', 'Euro area', 'Nov 2026', '51.7', '→', 'good'],
-    ['', 'Office attendance (badge data)', 'US', 'Week of 9 Nov', '56.5%', '↑', 'good'],
-    ['Cafés & restaurants', 'Restaurant and bar sales, $bn/month', 'US', 'Oct 2026', '$92.9bn', '→', 'good'],
-    ['', 'New accommodation & food businesses', 'EU', 'Q2 2026', '−3.4%', '↓', 'bad'],
-    ['Small independent retail', 'Retail trade volume, y/y', 'Euro area', 'Sep 2026', '+0.4%', '↓', 'neutral'],
-    ['', 'New business applications', 'US', 'Oct 2026', '501,609', '↓', 'neutral'],
-    ['', 'Business bankruptcies', 'EU', 'Q2 2026', '+5.7%', '↑', 'bad']
+    ['Residential construction', 'Construction PMI (total activity)', 'Euro area', 'Oct 2026', '42.5', '↓', 'Below 50 = shrinking · Sep: 43.4'],
+    ['', 'Housing starts (annual rate)', 'US', 'Oct 2026', '1,309k', '↑', '+9.9% on Sep · +2.8% on a year ago'],
+    ['', 'Building permits (annual rate)', 'US', 'Oct 2026', '1,295k', '↓', '−7.4% on Sep · −8.7% on a year ago; lowest since 2020'],
+    ['Independent hotels', 'International tourist arrivals', 'Global', 'H1 2026', '+0.4%', '→', 'Change on H1 2025'],
+    ['', 'Nights in tourist accommodation', 'EU', 'H1 2026', '1,321m', '↑', '+1.7% on H1 2025'],
+    ['Offices & staff areas', 'Global composite PMI', 'Global', 'Oct 2026', '53.2', '↓', 'Above 50 = growing · Sep: 54.3'],
+    ['', 'Composite PMI (flash)', 'Euro area', 'Nov 2026', '51.7', '→', 'Above 50 = growing · Oct: 51.7'],
+    ['', 'Office attendance (badge data)', 'US', 'Week of 9 Nov', '56.5%', '↑', 'Share of pre-2020 level · +0.1 pt on previous week'],
+    ['Cafés & restaurants', 'Restaurant and bar sales, $bn/month', 'US', 'Oct 2026', '$92.9bn', '→', '+0.2% on Sep (−0.3% after inflation) · +3.2% real on a year ago'],
+    ['', 'New accommodation & food businesses', 'EU', 'Q2 2026', '−3.4%', '↓', 'Change on Q1 2026'],
+    ['Small independent retail', 'Retail trade volume, y/y', 'Euro area', 'Sep 2026', '+0.4%', '↓', 'Change on Sep 2025 · −0.7% on Aug'],
+    ['', 'New business applications', 'US', 'Oct 2026', '501,609', '↓', '−6.0% on Sep'],
+    ['', 'Business bankruptcies', 'EU', 'Q2 2026', '+5.7%', '↑', 'Change on Q1 2026 · highest level since 2019']
   ],
   releases: [
     ['≈ 3 Dec', 'Global and eurozone composite PMI (Nov final)'],
@@ -245,13 +241,6 @@ const DATA = {
 };
 /* ========================================================== */
 
-const TONE = {
-  good:    { fg: '#1F7A4A', bg: '#E6F2EA', line: '#2E8B57', label: 'Positive' },
-  neutral: { fg: '#8A5F00', bg: '#FBF1DA', line: '#D99A00', label: 'Watch' },
-  bad:     { fg: '#B23A33', bg: '#F8E4E2', line: '#C8423B', label: 'Negative' }
-};
-// Arrows show direction only, so they are always the same neutral grey.
-const arrowColor = () => '#4A5568';
 const el = (tag, attrs = {}, text) => { const e = document.createElement(tag); Object.assign(e, attrs); if (text != null) e.textContent = text; return e; };
 
 document.getElementById('asof').textContent = 'Data as of ' + DATA.asOf;
@@ -259,20 +248,12 @@ document.getElementById('summary').textContent = DATA.summary;
 
 const tiles = document.getElementById('tiles');
 DATA.sectors.forEach(s => {
-  const t = TONE[s.tone];
   const tile = el('div', { className: 'tile' });
-  tile.style.background = t.bg; tile.style.borderColor = t.line;
-  const arr = el('span', { className: 'arrow' }, s.arrow); arr.style.color = arrowColor(s.arrow, s.tone); arr.setAttribute('aria-hidden', 'true');
-  const sig = el('span', { className: 'signal' }, s.signal); sig.style.color = t.fg;
+  const arr = el('span', { className: 'arrow' }, s.arrow); arr.setAttribute('aria-hidden', 'true');
   const movedWord = { '↑': 'Moving up', '→': 'Holding steady', '↓': 'Moving down' }[s.arrow];
-  tile.append(arr, el('span', { className: 'moved' }, movedWord), sig, el('span', { className: 'name' }, s.name), el('span', { className: 'text' }, s.text));
-  const dots = el('span', { className: 'dots' });
-  [[s.g, TONE.good.line, 'positive'], [s.a, TONE.neutral.line, 'watch'], [s.r, TONE.bad.line, 'negative']].forEach(([n, c, lbl]) => {
-    const d = el('span'); d.setAttribute('aria-label', n + ' ' + lbl);
-    const dot = el('span', { className: 'dot' }); dot.style.background = c;
-    d.append(dot, document.createTextNode(n)); dots.append(d);
-  });
-  tile.append(dots); tiles.append(tile);
+  const reading = el('span', { className: 'signal' }); reading.append(el('small', {}, 'Our reading: '), document.createTextNode(s.signal));
+  tile.append(arr, el('span', { className: 'moved' }, movedWord), reading, el('span', { className: 'name' }, s.name), el('span', { className: 'text' }, s.text));
+  tiles.append(tile);
 });
 
 const rel = document.getElementById('releases');
@@ -280,12 +261,10 @@ DATA.releases.forEach(([d, w]) => { const div = el('div'); div.append(el('b', {}
 
 const rows = document.getElementById('rows');
 DATA.indicators.forEach(r => {
-  const t = TONE[r[6]];
   const row = el('div', { className: 'tr' });
   row.append(el('span', { className: 'sector' }, r[0]), el('span', {}, r[1]), el('span', {}, r[2]), el('span', {}, r[3]), el('span', { className: 'num' }, r[4]));
-  const a = el('span', { className: 'arr' }, r[5]); a.style.color = arrowColor(r[5], r[6]); a.setAttribute('aria-hidden', 'true');
-  const l = el('span', { className: 'light' }, '● ' + t.label); l.style.color = t.fg;
-  row.append(a, l); rows.append(row);
+  const a = el('span', { className: 'arr' }, r[5]); a.style.color = '#4A5568'; a.setAttribute('aria-hidden', 'true');
+  row.append(a, el('span', { className: 'ctx' }, r[6])); rows.append(row);
 });
 
 const meth = document.getElementById('method');
