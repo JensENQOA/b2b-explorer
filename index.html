@@ -75,6 +75,25 @@
   .method .src{display:flex;justify-content:space-between;gap:16px;font-size:14px;border-top:1px solid #EEF1F5;padding-top:8px}
   .method .src b{font-weight:600}
   .method .src span{color:var(--body);text-align:right}
+  .vgroup h2{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:20px;color:var(--navy)}
+  .vgroup h2 .icon{width:36px;height:36px;border-radius:9px;background:#E8ECF3;display:flex;align-items:center;justify-content:center}
+  .vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .vcard{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+  .vthumb{position:relative;aspect-ratio:16/9;background:#1F2A44;border:0;padding:0;cursor:pointer;display:block;width:100%}
+  .vthumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:.9}
+  .vthumb .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+  .vthumb .play span{width:60px;height:60px;border-radius:50%;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center}
+  .vthumb iframe{width:100%;height:100%;border:0;display:block}
+  .vnothumb{aspect-ratio:16/9;background:#E8ECF3;color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:700;text-decoration:none}
+  .vbody{padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+  .vbody .vt{font-weight:700;color:var(--ink);font-size:15px;line-height:1.35}
+  .vbody .vs{font-size:14px;color:var(--body)}
+  .vbody .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+  .vbody .tag{font-size:12px;font-weight:600;color:var(--navy);background:#E8ECF3;border-radius:999px;padding:2px 9px}
+  .upcoming{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;font-size:14px}
+  .upcoming b{display:block;font-size:15px}
+  @media (max-width:1100px){ .vgrid,.upcoming{grid-template-columns:1fr 1fr} }
+  @media (max-width:640px){ .vgrid,.upcoming{grid-template-columns:1fr} }
   .contacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
   .contacts .card{gap:8px}
   .contacts .pub{font-size:14px;color:var(--muted);margin-top:-6px}
@@ -102,6 +121,7 @@
     <button role="tab" data-tab="cockpit" aria-selected="true">Cockpit</button>
     <button role="tab" data-tab="indicators" aria-selected="false">Indicators</button>
     <button role="tab" data-tab="methodology" aria-selected="false">Methodology</button>
+    <button role="tab" data-tab="videos" aria-selected="false">Analyst videos</button>
     <button role="tab" data-tab="sources" aria-selected="false">Sources &amp; contacts</button>
   </nav>
   <div class="asof" id="asof"></div>
@@ -143,6 +163,16 @@
     <p class="lead" style="max-width:820px;margin-top:12px">Monthly business surveys give the first read, official statistics confirm levels a few weeks later. Our reading per sector is a judgement: where the indicators point the same way we call it Expanding or Contracting, where they point different ways we call it Mixed or Softening. The numbers behind it are always shown on the Indicators tab. Confidence per sector is calculated, not judged: start at High with 3 or more indicators, Medium with 2, Low with 1; one step down if the indicators point in different directions (rising bankruptcies count as pointing down); one step down if any of the sector's sources is overdue.</p>
     <div class="method" id="method" style="margin-top:18px"></div>
   </section>
+  <section id="videos" hidden>
+    <h1>Analyst videos</h1>
+    <p class="lead" style="max-width:860px;margin-top:12px">Recent interviews, webinars and podcasts where economists and analysts discuss the outlook for each sector, from trade media and broad business media. Click a YouTube card to play it here; other items open on the publisher's site. Most coverage is US-based.</p>
+    <div id="videoList" style="margin-top:18px;display:flex;flex-direction:column;gap:28px"></div>
+    <div class="card" style="margin-top:28px">
+      <h2>Coming up</h2>
+      <div id="upcoming" class="upcoming"></div>
+    </div>
+  </section>
+
   <section id="sources" hidden>
     <h1>Sources &amp; contacts</h1>
     <p class="lead" style="max-width:820px;margin-top:12px">Where each indicator comes from, where to find the latest release, and who to contact with questions about the data. Contact details are taken from each publisher's own website.</p>
@@ -213,6 +243,26 @@ const DATA = {
       ['Retail trade volume', 'Eurostat · EU27 · monthly', 'https://ec.europa.eu/eurostat/databrowser/view/sts_trtu_m/default/table'],
       ['Business Formation Statistics', 'US Census · US · monthly', 'https://www.census.gov/econ/bfs/index.html'],
       ['Registrations & bankruptcies', 'Eurostat · ≈25 countries · quarterly', 'https://ec.europa.eu/eurostat/databrowser/view/sts_rb_q/default/table'] ] }
+  ],
+  // Analyst videos. kind: Video / Webinar / Podcast. media: Trade media / Business media / Industry body.
+  // youtube: the video id if it is on YouTube (then it can play on the page).
+  videos: [
+    { sector: 'Residential construction', title: 'Dodge Quarterly Construction Outlook: Big Projects, Big Inflation', who: 'Eric Gaus, Chief Economist, Dodge Construction Network', outlet: 'Dodge Construction Network', kind: 'Video', media: 'Trade media', date: 'Nov 2026', youtube: 'JN1Tv3LmfdU', url: 'https://www.youtube.com/watch?v=JN1Tv3LmfdU' },
+    { sector: 'Residential construction', title: 'Case in Point: Why your housing market could buck the 2027 outlook', who: 'Brad Case, Chief Residential Economist, Homes.com', outlet: 'Homes.com', kind: 'Video', media: 'Trade media', date: 'Nov 2026', youtube: 'aDZFXeHnZPI', url: 'https://www.youtube.com/watch?v=aDZFXeHnZPI' },
+    { sector: 'Residential construction', title: 'A key hurdle for homebuyers may stick around through 2027', who: 'Mike Fratantoni, Chief Economist, Mortgage Bankers Association', outlet: 'Fox Business', kind: 'Video', media: 'Business media', date: 'Oct 2026', url: 'https://www.foxbusiness.com/economy/key-hurdle-homebuyers-may-stick-around-through-2027' },
+    { sector: 'Residential construction', title: 'Construction Economy Brief, November 2026', who: 'Devin Bell, Associate Economist, ConstructConnect', outlet: 'ConstructConnect', kind: 'Video', media: 'Trade media', date: 'Nov 2026', url: 'https://news.constructconnect.com/construction-economy-brief-for-november-2026-decoding-the-construction-starts-and-inflation-data' },
+    { sector: 'Residential construction', title: 'The Construction Economy Outlook, Fall 2026 (on demand)', who: 'Chief economists of AIA, AGC and ConstructConnect', outlet: 'ConstructConnect', kind: 'Webinar', media: 'Trade media', date: 'Nov 2026', url: 'https://constructconnect.ondemand.goldcast.io/on-demand/3d77e815-c034-4633-b4f3-4abdff7d6cc0' },
+    { sector: 'Independent hotels', title: 'Hotel company investors have high expectations, analyst says', who: 'Mike Bellisario, Senior Research Analyst, Baird', outlet: 'CoStar News Hotels podcast', kind: 'Podcast', media: 'Trade media', date: 'Oct 2026', url: 'https://www.costar.com/article/2129366104/hotel-company-investors-have-high-expectations-for-third-quarter-results-analyst-says' },
+    { sector: 'Independent hotels', title: "US hotels are 'smooth sailing' into 2027", who: 'Jan Freitag (CoStar) and Isaac Collazo (STR)', outlet: 'Tell Me More: A Hospitality Data Podcast', kind: 'Podcast', media: 'Trade media', date: 'Aug 2026', url: 'https://www.dshhoteladvisors.com/us-hotel-forecast-2027-revpar-outlook/' },
+    { sector: 'Offices & staff areas', title: "JLL CEO: U.S. office market showing 'very solid growth'", who: 'Christian Ulbrich, CEO, JLL', outlet: "CNBC, Squawk on the Street", kind: 'Video', media: 'Business media', date: 'Jul 2026', url: 'https://www.cnbc.com/video/2026/07/30/jll-ceo-office-market-in-the-u-s-showing-very-solid-growth.html' },
+    { sector: 'Cafés & restaurants', title: 'A mid-year restaurant check-in: what consumer trends are impacting food service?', who: 'Chad Moutray, Chief Economist, National Restaurant Association', outlet: 'Restaurant Business, Take-Away with Sam Oches', kind: 'Video', media: 'Trade media', date: 'Jul 2026', youtube: 'HGWsuy6o-eM', url: 'https://www.youtube.com/watch?v=HGWsuy6o-eM' },
+    { sector: 'Cafés & restaurants', title: "The Great Divide: what the restaurant industry's economic reality means for your business", who: 'Chad Moutray, Chief Economist, National Restaurant Association', outlet: 'Fast Casual Nation', kind: 'Video', media: 'Trade media', date: 'Mar 2026', youtube: 'rm41BCOd0Mw', url: 'https://www.youtube.com/watch?v=rm41BCOd0Mw' },
+    { sector: 'Small independent retail', title: '2026 Winter Holiday Consumer Outlook webinar', who: 'Mark Mathews, Chief Economist, and Allison Zeller, NRF', outlet: 'National Retail Federation', kind: 'Webinar', media: 'Industry body', date: 'Oct 2026', url: 'https://nrf.com/video/2026-winter-holiday-consumer-outlook-webinar' }
+  ],
+  upcoming: [
+    ['8 Dec', '2027 Housing & Economic Outlook webinar with NAHB Chief Economist Robert Dietz (Pro Builder)', 'https://www.nahb.org/blog/2026/11/nahb-economic-forecast-webinar-pro-builder'],
+    ['16 Dec', 'NAR Chief Economist Lawrence Yun presents the official 2027 housing forecast', 'https://www.homes.com/news/nar-economist-holds-2027-forecast-urges-agents-to-stay-positive/55090343/'],
+    ['17 Dec', 'The 2027 CRE Outlook webinar, with CBRE Investment Management chief economist (Commercial Property Executive)', 'https://www.commercialsearch.com/news/the-2027-cre-outlook/']
   ],
   // Contact details as published by each source (checked Dec 2026).
   contacts: [
@@ -367,6 +417,45 @@ DATA.contacts.forEach(c => {
   if (c.note) card.append(el('span', { className: 'note' }, c.note));
   contacts.append(card);
 });
+
+const vlist = document.getElementById('videoList');
+const svgIcon = (name, size) => '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="#1F2A44" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
+DATA.sectors.forEach(sec => {
+  const items = DATA.videos.filter(v => v.sector === sec.name);
+  const g = el('div', { className: 'vgroup' });
+  const h = el('h2'); const ic = el('span', { className: 'icon' }); ic.innerHTML = svgIcon(sec.name, 22);
+  h.append(ic, document.createTextNode(sec.name)); g.append(h);
+  if (!items.length) { g.append(el('p', { className: 'note' }, 'No recent analyst videos found yet.')); vlist.append(g); return; }
+  const grid = el('div', { className: 'vgrid' });
+  items.forEach(v => {
+    const card = el('div', { className: 'vcard' });
+    if (v.youtube) {
+      const btn = el('button', { className: 'vthumb', type: 'button' }); btn.setAttribute('aria-label', 'Play: ' + v.title);
+      btn.append(el('img', { src: 'https://i.ytimg.com/vi/' + v.youtube + '/hqdefault.jpg', alt: '', loading: 'lazy' }));
+      const play = el('span', { className: 'play' }); play.innerHTML = '<span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span>';
+      btn.append(play);
+      btn.addEventListener('click', () => {
+        const f = el('iframe', { src: 'https://www.youtube-nocookie.com/embed/' + v.youtube + '?autoplay=1', title: v.title, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen' });
+        f.setAttribute('allowfullscreen', '');
+        const wrap = el('div', { className: 'vthumb' }); wrap.append(f); btn.replaceWith(wrap);
+      });
+      card.append(btn);
+    } else {
+      const a = el('a', { className: 'vnothumb', href: v.url, target: '_blank', rel: 'noopener noreferrer' });
+      a.innerHTML = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1F2A44" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (v.kind === 'Podcast' ? '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>' : '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>') + '</svg>';
+      a.append(document.createTextNode((v.kind === 'Podcast' ? 'Listen' : 'Watch') + ' on ' + v.outlet.split(',')[0]));
+      card.append(a);
+    }
+    const body = el('div', { className: 'vbody' });
+    const t = el('a', { className: 'vt', href: v.url, target: '_blank', rel: 'noopener noreferrer' }, v.title);
+    const tags = el('div', { className: 'tags' }); [v.kind, v.media, v.date].forEach(x => tags.append(el('span', { className: 'tag' }, x)));
+    body.append(t, el('span', { className: 'vs' }, v.who), el('span', { className: 'vs' }, v.outlet), tags);
+    card.append(body); grid.append(card);
+  });
+  g.append(grid); vlist.append(g);
+});
+const up = document.getElementById('upcoming');
+DATA.upcoming.forEach(([d, w, u]) => { const div = el('div'); div.append(el('b', {}, d)); div.append(el('a', { href: u, target: '_blank', rel: 'noopener noreferrer' }, w)); up.append(div); });
 
 function show(tab) {
   document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
