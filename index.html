@@ -50,6 +50,7 @@
   .releases span{font-size:14px;color:var(--body)}
   .howto{flex:0 0 360px}
   .howto p{margin:0;font-size:14px;line-height:1.5;color:var(--body)}
+  .tile .moved{font-size:13px;font-weight:600;color:#4A5568;margin-top:-4px}
 
   .table{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
   .tr{display:grid;grid-template-columns:2.2fr 3.4fr 1.1fr 1.4fr 1.1fr 0.6fr 1fr;gap:12px;padding:10px 20px;border-top:1px solid #E6EAF0;font-size:15px;align-items:center;min-width:900px}
@@ -102,7 +103,9 @@
       </div>
       <div class="card howto">
         <h2>How to read it</h2>
-        <p>↑ improving, → stable, ↓ weakening. Green is healthy, amber is worth watching, red is weak. Arrows only take a colour when direction and reading agree (green ↑, amber →, red ↓); otherwise they stay grey. Dots count each sector's indicators by colour.</p>
+        <p><b>Arrows</b> (always grey) show which way the latest number moved: ↑ up, → flat, ↓ down.</p>
+        <p><b>Colours</b> show what the level means for furnishing demand: <span style="color:#1F7A4A;font-weight:700">● Positive</span>, <span style="color:#8A5F00;font-weight:700">● Watch</span>, <span style="color:#B23A33;font-weight:700">● Negative</span>.</p>
+        <p>A number can move down and still be positive (for example a PMI falling from 54 to 53 is still growth). Dots count each sector's indicators per colour.</p>
         <a href="#indicators" data-goto="indicators" style="font-size:14px;font-weight:600">See all indicators →</a>
       </div>
     </div>
@@ -111,10 +114,10 @@
   <section id="indicators" hidden>
     <h1>Indicator lights</h1>
     <div class="table" style="margin-top:18px">
-      <div class="tr head"><span>Sector</span><span>Indicator</span><span>Region</span><span>Period</span><span style="text-align:right">Latest</span><span style="text-align:center">Trend</span><span>Light</span></div>
+      <div class="tr head"><span>Sector</span><span>Indicator</span><span>Region</span><span>Period</span><span style="text-align:right">Latest</span><span style="text-align:center">Moved</span><span>For demand</span></div>
       <div id="rows"></div>
     </div>
-    <p class="note">Arrow shows the latest change; the light shows what the reading means for furnishing demand. When the two point different ways (for example bankruptcies rising), the arrow is grey rather than coloured.</p>
+    <p class="note">"Moved" shows only the direction of the latest change. "For demand" shows whether the reading is positive, worth watching or negative for furnishing demand. Rising bankruptcies, for example, move up but are negative.</p>
   </section>
 
   <section id="methodology" hidden>
@@ -192,12 +195,12 @@ const DATA = {
 /* ========================================================== */
 
 const TONE = {
-  good:    { fg: '#1F7A4A', bg: '#E6F2EA', line: '#2E8B57', label: 'Green' },
-  neutral: { fg: '#8A5F00', bg: '#FBF1DA', line: '#D99A00', label: 'Amber' },
-  bad:     { fg: '#B23A33', bg: '#F8E4E2', line: '#C8423B', label: 'Red' }
+  good:    { fg: '#1F7A4A', bg: '#E6F2EA', line: '#2E8B57', label: 'Positive' },
+  neutral: { fg: '#8A5F00', bg: '#FBF1DA', line: '#D99A00', label: 'Watch' },
+  bad:     { fg: '#B23A33', bg: '#F8E4E2', line: '#C8423B', label: 'Negative' }
 };
-const MATCH = { '↑': 'good', '→': 'neutral', '↓': 'bad' };
-const arrowColor = (arrow, tone) => MATCH[arrow] === tone ? TONE[tone].line : '#7A8696';
+// Arrows show direction only, so they are always the same neutral grey.
+const arrowColor = () => '#4A5568';
 const el = (tag, attrs = {}, text) => { const e = document.createElement(tag); Object.assign(e, attrs); if (text != null) e.textContent = text; return e; };
 
 document.getElementById('asof').textContent = 'Data as of ' + DATA.asOf;
@@ -210,9 +213,10 @@ DATA.sectors.forEach(s => {
   tile.style.background = t.bg; tile.style.borderColor = t.line;
   const arr = el('span', { className: 'arrow' }, s.arrow); arr.style.color = arrowColor(s.arrow, s.tone); arr.setAttribute('aria-hidden', 'true');
   const sig = el('span', { className: 'signal' }, s.signal); sig.style.color = t.fg;
-  tile.append(arr, sig, el('span', { className: 'name' }, s.name), el('span', { className: 'text' }, s.text));
+  const movedWord = { '↑': 'Moving up', '→': 'Holding steady', '↓': 'Moving down' }[s.arrow];
+  tile.append(arr, el('span', { className: 'moved' }, movedWord), sig, el('span', { className: 'name' }, s.name), el('span', { className: 'text' }, s.text));
   const dots = el('span', { className: 'dots' });
-  [[s.g, TONE.good.line, 'green'], [s.a, TONE.neutral.line, 'amber'], [s.r, TONE.bad.line, 'red']].forEach(([n, c, lbl]) => {
+  [[s.g, TONE.good.line, 'positive'], [s.a, TONE.neutral.line, 'watch'], [s.r, TONE.bad.line, 'negative']].forEach(([n, c, lbl]) => {
     const d = el('span'); d.setAttribute('aria-label', n + ' ' + lbl);
     const dot = el('span', { className: 'dot' }); dot.style.background = c;
     d.append(dot, document.createTextNode(n)); dots.append(d);
