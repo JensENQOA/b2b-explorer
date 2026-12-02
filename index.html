@@ -228,14 +228,21 @@ const DATA = {
   ],
   // Industry voices: paraphrased points from public company reports. One entry per company and report.
   voices: [
-    { company: 'HNI Corporation (incl. Steelcase)', what: 'Office furniture (Workplace Furnishings) and residential fireplaces/hearth (Residential Building Products), US', report: 'Q3 2026 results and earnings call', date: '3 Nov 2026',
+    { company: 'HNI Corporation', what: 'Office furniture (Workplace Furnishings) and residential fireplaces/hearth (Residential Building Products), US', report: 'Q3 2026 results and earnings call', date: '3 Nov 2026',
       url: 'https://investors.hnicorp.com/news-releases/news-release-details/hni-corporation-reports-third-quarter-2026-results',
       points: [
         ['Offices & staff areas', 'Office furniture orders rose 6% on a year earlier, and volumes turned positive.'],
         ['Offices & staff areas', 'Orders from large contract customers grew clearly faster than orders from small and medium-sized businesses.'],
         ['Offices & staff areas', 'Early signals stayed encouraging: project funnel, bid quotes and design requests. Some large projects slipped later because of labour shortages.'],
-        ['Offices & staff areas', 'Expects office furniture sales to grow at a low single-digit rate in Q4 2026 (excluding Steelcase).'],
+        ['Offices & staff areas', 'Expects its own (pre-Steelcase) office furniture sales to grow at a low single-digit rate in Q4 2026.'],
         ['Residential construction', 'Residential orders grew 4%, but only because remodelling and retrofit work offset modest declines from new construction.']
+      ] },
+    { company: 'Steelcase (part of HNI since Dec 2025)', what: 'Office furniture worldwide, incl. Europe/EMEA; publishes its own workplace research', report: 'Steelcase section of HNI Q3 2026 results; Steelcase Leader Research', date: '3 Nov 2026',
+      url: 'https://finviz.com/news/414136/hni-corporation-reports-third-quarter-2026-results',
+      points: [
+        ['Offices & staff areas', 'Steelcase sales and orders improved on a year earlier in Q3 2026.'],
+        ['Offices & staff areas', 'In Steelcase\'s international markets, including Europe, geopolitical turmoil is partly offsetting the improvement; analysts describe the EMEA business as softening.', 'https://finviz.com/news/414859/hni-beats-big-and-raises-steelcase-synergy-targets-but-an-unchanged-full-year-guide-tempers-the-upside'],
+        ['Offices & staff areas', 'Steelcase\'s survey of almost 500 US decision-makers: 96% plan to update their workspaces within two years, and 70% have moved or plan to move to higher-grade buildings.', 'https://www.steelcase.com/research/articles/new-research-5-ways-your-office-will-change-by-2027/']
       ] },
     { company: 'MillerKnoll (Herman Miller, Knoll, HAY, Muuto)', what: 'Office and contract furniture worldwide, plus own retail', report: 'Q1 fiscal 2027 results (quarter to 29 Aug 2026)', date: '22 Sep 2026',
       url: 'https://news.millerknoll.com/2026-09-22-MillerKnoll,-Inc-Reports-First-Quarter-Fiscal-2027-Results',
@@ -433,7 +440,7 @@ DATA.contacts.forEach(c => {
 const vbs = document.getElementById('voicesBySector');
 DATA.sectors.forEach(sec => {
   const items = [];
-  DATA.voices.forEach(v => v.points.forEach(([sector, text]) => { if (sector === sec.name) items.push({ v, text }); }));
+  DATA.voices.forEach(v => v.points.forEach(([sector, text, link]) => { if (sector === sec.name) items.push({ v, text, link }); }));
   const col = SECTOR_COLOR[sec.name] || '#1F2A44';
   const box = el('div', { className: 'card' }); box.style.borderLeft = '0'; box.style.borderTop = '5px solid ' + col;
   const h = el('h2'); h.style.display = 'flex'; h.style.alignItems = 'center'; h.style.gap = '10px'; h.style.color = col;
@@ -442,9 +449,9 @@ DATA.sectors.forEach(sec => {
   h.append(ic, document.createTextNode(sec.name + ' (' + items.length + ')')); box.append(h);
   if (!items.length) { box.append(el('p', { className: 'note', style: 'margin:0' }, 'No listed furniture company comments directly on this sector in its latest report.')); vbs.append(box); return; }
   const ul = el('ul'); ul.style.cssText = 'margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.45';
-  items.forEach(({ v, text }) => {
+  items.forEach(({ v, text, link }) => {
     const li = el('li'); li.append(document.createTextNode(text + ' '));
-    const a = el('a', { href: v.url, target: '_blank', rel: 'noopener noreferrer' }, v.company.split(' (')[0] + ', ' + v.date);
+    const a = el('a', { href: link || v.url, target: '_blank', rel: 'noopener noreferrer' }, v.company.split(' (')[0] + ', ' + v.date);
     a.style.fontSize = '13px'; li.append(a); ul.append(li);
   });
   box.append(ul); vbs.append(box);
@@ -460,6 +467,8 @@ DATA.voices.forEach(v => {
   dl.append(el('dt', {}, 'Source'), dd);
   const sectorsCovered = [...new Set(v.points.map(p => p[0]))].join(', ');
   dl.append(el('dt', {}, 'Sectors'), el('dd', {}, sectorsCovered));
+  const extra = [...new Set(v.points.map(p => p[2]).filter(Boolean))];
+  if (extra.length) { const d2 = el('dd'); extra.forEach((u, i) => { if (i) d2.append(document.createTextNode(' · ')); d2.append(el('a', { href: u, target: '_blank', rel: 'noopener noreferrer' }, 'Source ' + (i + 2))); }); dl.append(el('dt', {}, 'More sources'), d2); }
   c.append(dl); vbc.append(c);
 });
 
