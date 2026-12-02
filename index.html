@@ -30,6 +30,9 @@
   main{max-width:1400px;margin:0 auto;padding:32px 40px 56px;display:flex;flex-direction:column;gap:22px}
   h1{margin:0;font-family:var(--serif);font-weight:600;font-size:34px;color:var(--navy)}
   .lead{margin:6px 0 0;font-size:17px;color:var(--body)}
+  .purpose{margin-top:14px;background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:10px;padding:14px 18px;max-width:900px}
+  .purpose h2{margin:0 0 6px;font-size:16px;font-weight:700;color:var(--navy)}
+  .purpose p{margin:0;font-size:15px;line-height:1.5;color:var(--body)}
   .hero{background:linear-gradient(100deg,#EAF1FB 0%,#EEF7F6 35%,#F3EFFA 65%,#FBEFF5 100%);border:1px solid var(--line);border-radius:14px;padding:22px 26px}
   section[hidden]{display:none}
 
@@ -113,6 +116,10 @@
   <section id="cockpit">
     <div class="hero">
       <h1>Cockpit</h1>
+      <div class="purpose">
+        <h2>Purpose of this dashboard</h2>
+        <p>This dashboard gives an <b>indicative</b> picture of how demand conditions are moving in five B2B sectors, based on recurring open data. It is <b>not a basis for business decisions</b>. Use it as a place to flag changes early and to find clues about what we should investigate more deeply.</p>
+      </div>
     </div>
     <div class="tiles" id="tiles" style="margin-top:22px"></div>
     <div class="row2" style="margin-top:22px">
