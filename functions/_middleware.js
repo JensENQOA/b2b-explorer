@@ -4,6 +4,15 @@
 
 export async function onRequest(context) {
   const { request, env } = context;
+
+  // Closed for everyone? (checked before the login, so no password gets in)
+  if (isClosed(env)) {
+    return new Response(CLOSED_PAGE, {
+      status: 503,
+      headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' }
+    });
+  }
+
   const accounts = loadAccounts(env);
 
   // Fail closed: if no credentials have been set up yet, show nothing.
@@ -45,6 +54,29 @@ export async function onRequest(context) {
     headers: { 'WWW-Authenticate': 'Basic realm="B2B Future Potential Explorer", charset="UTF-8"' }
   });
 }
+
+// Closing the site for everyone. Two optional settings in Cloudflare:
+//   SITE_CLOSED  = yes                -> closed right away until you remove it
+//   CLOSED_FROM  = 2027-01-01         -> closed from this date (Stockholm time) ...
+//   CLOSED_UNTIL = 2027-01-31         -> ... up to and including this date, then opens by itself
+function isClosed(env) {
+  const flag = String(env.SITE_CLOSED || '').trim().toLowerCase();
+  if (['yes', 'ja', 'true', '1', 'on'].includes(flag)) return true;
+  const from = String(env.CLOSED_FROM || '').trim();
+  const until = String(env.CLOSED_UNTIL || '').trim();
+  if (!from && !until) return false;
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Stockholm', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  if (from && today < from) return false;
+  if (until && today > until) return false;
+  return true;
+}
+
+const CLOSED_PAGE = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>B2B Future Potential Explorer</title></head>
+<body style="margin:0;font-family:'Source Sans 3',Calibri,'Segoe UI',system-ui,sans-serif;background:#F4F6F9;color:#1B2433;display:flex;min-height:100vh;align-items:center;justify-content:center">
+<div style="background:#fff;border:1px solid #DDE2E9;border-radius:12px;padding:40px 48px;max-width:480px;text-align:center">
+<h1 style="margin:0 0 12px;font-family:Cambria,Georgia,serif;font-size:28px;color:#1F2A44">Temporarily closed</h1>
+<p style="margin:0;font-size:17px;line-height:1.5;color:#33425A">The B2B Future Potential Explorer is not available right now. Please check back later.</p>
+</div></body></html>`;
 
 // Accounts come from two optional settings in Cloudflare (Settings -> Variables and secrets):
 //   BASIC_USER + BASIC_PASS : one shared login
