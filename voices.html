@@ -224,36 +224,7 @@ const ICONS = {
   'Cafés & restaurants': '<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/>',
   'Small independent retail': '<path d="M4 9 5.5 4h13L20 9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5 11v9h14v-9"/><path d="M10 20v-5h4v5"/>'
 };
-// ---- Confidence: computed from the indicator table, never set by hand ----
-// 1) Start from the number of indicators: 3+ = High, 2 = Medium, 1 = Low.
-// 2) One step down if the indicators point in different directions
-//    (indicators where "up" is bad, like bankruptcies, are counted reversed).
-// 3) One step down if any of the sector's sources is overdue (stale data).
-const REVERSED = ['Business bankruptcies'];
-const LEVELS = ['Low', 'Medium', 'High'];
-function sectorEvidence() {
-  const out = {}; let cur = '';
-  DATA.indicators.forEach(r => {
-    if (r[0]) cur = r[0];
-    (out[cur] = out[cur] || []).push(r);
-  });
-  const res = {};
-  Object.entries(out).forEach(([name, rows]) => {
-    const dirs = rows.map(r => {
-      let d = { '↑': 1, '→': 0, '↓': -1 }[r[5]];
-      return REVERSED.includes(r[1]) ? -d : d;
-    });
-    const mixed = dirs.includes(1) && dirs.includes(-1);
-    const stale = rows.some(r => /^Overdue/.test(r[8] || ''));
-    let lvl = rows.length >= 3 ? 2 : rows.length === 2 ? 1 : 0;
-    const reasons = [];
-    if (mixed) { lvl--; reasons.push('indicators point different ways'); }
-    if (stale) { lvl--; reasons.push('some data is overdue'); }
-    res[name] = { n: rows.length, level: Math.max(0, lvl), reasons };
-  });
-  return res;
-}
-const EVIDENCE = sectorEvidence();
+
 
 // Industry voices: by sector, then by company
 const vbs = document.getElementById('voicesBySector');
