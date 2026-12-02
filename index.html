@@ -123,7 +123,7 @@
       <div class="tr head"><span>Sector</span><span>Indicator</span><span>Region</span><span>Period</span><span style="text-align:right">Latest</span><span style="text-align:center">Moved</span><span>Context</span></div>
       <div id="rows"></div>
     </div>
-    <p class="note">"Moved" shows the direction of the latest change. "Context" gives a comparison that helps read the number: the growth line for PMIs (50), the change on a year earlier, or the previous reading. No colours or scores are added on top.</p>
+    <p class="note">"Moved" shows the direction of the latest change. "Context" gives a comparison that helps read the number: the growth line for PMIs (50), the change on a year earlier, or the previous reading. No colours or scores are added on top. Click an indicator name to open its source.</p>
   </section>
 
   <section id="methodology" hidden>
@@ -158,21 +158,21 @@ const DATA = {
     { name: 'Small independent retail', signal: 'Softening', arrow: '↓',
       text: 'EU retail volumes fell in September and US business applications dropped; EU bankruptcies remain high.' }
   ],
-  // [sector, indicator, region, period, latest value, arrow, context]
+  // [sector, indicator, region, period, latest value, arrow, context, source link]
   indicators: [
-    ['Residential construction', 'Construction PMI (total activity)', 'Euro area', 'Oct 2026', '42.5', '↓', 'Below 50 = shrinking · Sep: 43.4'],
-    ['', 'Housing starts (annual rate)', 'US', 'Oct 2026', '1,309k', '↑', '+9.9% on Sep · +2.8% on a year ago'],
-    ['', 'Building permits (annual rate)', 'US', 'Oct 2026', '1,295k', '↓', '−7.4% on Sep · −8.7% on a year ago; lowest since 2020'],
-    ['Independent hotels', 'International tourist arrivals', 'Global', 'H1 2026', '+0.4%', '→', 'Change on H1 2025'],
-    ['', 'Nights in tourist accommodation', 'EU', 'H1 2026', '1,321m', '↑', '+1.7% on H1 2025'],
-    ['Offices & staff areas', 'Global composite PMI', 'Global', 'Oct 2026', '53.2', '↓', 'Above 50 = growing · Sep: 54.3'],
-    ['', 'Composite PMI (flash)', 'Euro area', 'Nov 2026', '51.7', '→', 'Above 50 = growing · Oct: 51.7'],
-    ['', 'Office attendance (badge data)', 'US', 'Week of 9 Nov', '56.5%', '↑', 'Share of pre-2020 level · +0.1 pt on previous week'],
-    ['Cafés & restaurants', 'Restaurant and bar sales, $bn/month', 'US', 'Oct 2026', '$92.9bn', '→', '+0.2% on Sep (−0.3% after inflation) · +3.2% real on a year ago'],
-    ['', 'New accommodation & food businesses', 'EU', 'Q2 2026', '−3.4%', '↓', 'Change on Q1 2026'],
-    ['Small independent retail', 'Retail trade volume, y/y', 'Euro area', 'Sep 2026', '+0.4%', '↓', 'Change on Sep 2025 · −0.7% on Aug'],
-    ['', 'New business applications', 'US', 'Oct 2026', '501,609', '↓', '−6.0% on Sep'],
-    ['', 'Business bankruptcies', 'EU', 'Q2 2026', '+5.7%', '↑', 'Change on Q1 2026 · highest level since 2019']
+    ['Residential construction', 'Construction PMI (total activity)', 'Euro area', 'Oct 2026', '42.5', '↓', 'Below 50 = shrinking · Sep: 43.4', 'https://www.pmi.spglobal.com'],
+    ['', 'Housing starts (annual rate)', 'US', 'Oct 2026', '1,309k', '↑', '+9.9% on Sep · +2.8% on a year ago', 'https://www.census.gov/construction/nrc'],
+    ['', 'Building permits (annual rate)', 'US', 'Oct 2026', '1,295k', '↓', '−7.4% on Sep · −8.7% on a year ago; lowest since 2020', 'https://www.census.gov/construction/nrc'],
+    ['Independent hotels', 'International tourist arrivals', 'Global', 'H1 2026', '+0.4%', '→', 'Change on H1 2025', 'https://www.untourism.int/un-tourism-world-tourism-barometer-data'],
+    ['', 'Nights in tourist accommodation', 'EU', 'H1 2026', '1,321m', '↑', '+1.7% on H1 2025', 'https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nim/default/table'],
+    ['Offices & staff areas', 'Global composite PMI', 'Global', 'Oct 2026', '53.2', '↓', 'Above 50 = growing · Sep: 54.3', 'https://www.pmi.spglobal.com'],
+    ['', 'Composite PMI (flash)', 'Euro area', 'Nov 2026', '51.7', '→', 'Above 50 = growing · Oct: 51.7', 'https://www.pmi.spglobal.com'],
+    ['', 'Office attendance (badge data)', 'US', 'Week of 9 Nov', '56.5%', '↑', 'Share of pre-2020 level · +0.1 pt on previous week', 'https://www.kastle.com/safety-wellness/getting-america-back-to-work/'],
+    ['Cafés & restaurants', 'Restaurant and bar sales, $bn/month', 'US', 'Oct 2026', '$92.9bn', '→', '+0.2% on Sep (−0.3% after inflation) · +3.2% real on a year ago', 'https://www.census.gov/retail/index.html'],
+    ['', 'New accommodation & food businesses', 'EU', 'Q2 2026', '−3.4%', '↓', 'Change on Q1 2026', 'https://ec.europa.eu/eurostat/databrowser/view/sts_rb_q/default/table'],
+    ['Small independent retail', 'Retail trade volume, y/y', 'Euro area', 'Sep 2026', '+0.4%', '↓', 'Change on Sep 2025 · −0.7% on Aug', 'https://ec.europa.eu/eurostat/databrowser/view/sts_trtu_m/default/table'],
+    ['', 'New business applications', 'US', 'Oct 2026', '501,609', '↓', '−6.0% on Sep', 'https://www.census.gov/econ/bfs/index.html'],
+    ['', 'Business bankruptcies', 'EU', 'Q2 2026', '+5.7%', '↑', 'Change on Q1 2026 · highest level since 2019', 'https://ec.europa.eu/eurostat/databrowser/view/sts_rb_q/default/table']
   ],
   releases: [
     ['≈ 3 Dec', 'Global and eurozone composite PMI (Nov final)'],
@@ -184,22 +184,22 @@ const DATA = {
   ],
   method: [
     { sector: 'Residential construction', sources: [
-      ['Eurozone Construction PMI', 'S&P Global · 3 countries · monthly'],
-      ['New Residential Construction', 'US Census · US · monthly'] ] },
+      ['Eurozone Construction PMI', 'S&P Global · 3 countries · monthly', 'https://www.pmi.spglobal.com'],
+      ['New Residential Construction', 'US Census · US · monthly', 'https://www.census.gov/construction/nrc'] ] },
     { sector: 'Independent hotels', sources: [
-      ['World Tourism Barometer', 'UN Tourism · global · a few times a year'],
-      ['Nights in tourist accommodation', 'Eurostat · EU27+ · monthly'] ] },
+      ['World Tourism Barometer', 'UN Tourism · global · a few times a year', 'https://www.untourism.int/un-tourism-world-tourism-barometer-data'],
+      ['Nights in tourist accommodation', 'Eurostat · EU27+ · monthly', 'https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nim/default/table'] ] },
     { sector: 'Offices & staff areas', sources: [
-      ['Global Composite PMI', 'S&P Global · ≈40 countries · monthly'],
-      ['Eurozone Composite PMI', 'S&P Global · euro area · monthly'],
-      ['Back to Work Barometer', 'Kastle · 10 US cities · weekly'] ] },
+      ['Global Composite PMI', 'S&P Global · ≈40 countries · monthly', 'https://www.pmi.spglobal.com'],
+      ['Eurozone Composite PMI', 'S&P Global · euro area · monthly', 'https://www.pmi.spglobal.com'],
+      ['Back to Work Barometer', 'Kastle · 10 US cities · weekly', 'https://www.kastle.com/safety-wellness/getting-america-back-to-work/'] ] },
     { sector: 'Cafés & restaurants', sources: [
-      ['Food services & drinking places', 'US Census · US · monthly'],
-      ['Business registrations, accommodation & food', 'Eurostat · ≈25 countries · quarterly'] ] },
+      ['Food services & drinking places', 'US Census · US · monthly', 'https://www.census.gov/retail/index.html'],
+      ['Business registrations, accommodation & food', 'Eurostat · ≈25 countries · quarterly', 'https://ec.europa.eu/eurostat/databrowser/view/sts_rb_q/default/table'] ] },
     { sector: 'Small independent retail', sources: [
-      ['Retail trade volume', 'Eurostat · EU27 · monthly'],
-      ['Business Formation Statistics', 'US Census · US · monthly'],
-      ['Registrations & bankruptcies', 'Eurostat · ≈25 countries · quarterly'] ] }
+      ['Retail trade volume', 'Eurostat · EU27 · monthly', 'https://ec.europa.eu/eurostat/databrowser/view/sts_trtu_m/default/table'],
+      ['Business Formation Statistics', 'US Census · US · monthly', 'https://www.census.gov/econ/bfs/index.html'],
+      ['Registrations & bankruptcies', 'Eurostat · ≈25 countries · quarterly', 'https://ec.europa.eu/eurostat/databrowser/view/sts_rb_q/default/table'] ] }
   ],
   // Contact details as published by each source (checked Dec 2026).
   contacts: [
@@ -262,7 +262,8 @@ DATA.releases.forEach(([d, w]) => { const div = el('div'); div.append(el('b', {}
 const rows = document.getElementById('rows');
 DATA.indicators.forEach(r => {
   const row = el('div', { className: 'tr' });
-  row.append(el('span', { className: 'sector' }, r[0]), el('span', {}, r[1]), el('span', {}, r[2]), el('span', {}, r[3]), el('span', { className: 'num' }, r[4]));
+  const name = el('span'); name.append(el('a', { href: r[7], target: '_blank', rel: 'noopener noreferrer', title: 'Open source' }, r[1]));
+  row.append(el('span', { className: 'sector' }, r[0]), name, el('span', {}, r[2]), el('span', {}, r[3]), el('span', { className: 'num' }, r[4]));
   const a = el('span', { className: 'arr' }, r[5]); a.style.color = '#4A5568'; a.setAttribute('aria-hidden', 'true');
   row.append(a, el('span', { className: 'ctx' }, r[6])); rows.append(row);
 });
@@ -271,7 +272,11 @@ const meth = document.getElementById('method');
 DATA.method.forEach(m => {
   const c = el('div', { className: 'card' });
   c.append(el('h2', {}, m.sector));
-  m.sources.forEach(([n, meta]) => { const s = el('div', { className: 'src' }); s.append(el('b', {}, n), el('span', {}, meta)); c.append(s); });
+  m.sources.forEach(([n, meta, url]) => {
+    const s = el('div', { className: 'src' }); const b = el('b');
+    b.append(url ? el('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, n) : document.createTextNode(n));
+    s.append(b, el('span', {}, meta)); c.append(s);
+  });
   meth.append(c);
 });
 
