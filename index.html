@@ -41,6 +41,13 @@
   .tile .icon{flex:0 0 44px;width:44px;height:44px;border-radius:10px;background:#E8ECF3;color:var(--navy);display:flex;align-items:center;justify-content:center}
   .tile .name{font-size:17px;font-weight:700;line-height:1.2;color:var(--navy)}
   .tile .text{font-size:14px;line-height:1.45;flex:1}
+  .tile .conf{display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding-top:10px;font-size:13px;color:var(--body)}
+  .tile .conf .basis{font-weight:600;color:var(--ink)}
+  .tile .conf .cl{display:flex;align-items:center;gap:8px}
+  .tile .meter{display:inline-flex;gap:3px}
+  .tile .meter span{width:14px;height:6px;border-radius:3px;background:#D5DBE4}
+  .tile .meter span.on{background:var(--navy)}
+  .tile .conf .why{font-size:12px;color:var(--muted)}
 
   .row2{display:flex;gap:18px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 24px;display:flex;flex-direction:column;gap:12px}
@@ -115,6 +122,7 @@
       <div class="card howto">
         <h2>How to read it</h2>
         <p><b>Arrows</b> show which way the latest number moved: ↑ up, → flat, ↓ down.</p>
+        <p><b>Confidence</b> is worked out from the data, not set by hand: 3+ indicators start at High, 2 at Medium, 1 at Low. It drops one step if the indicators point different ways, and one step if any source is overdue.</p>
         <p><b>Our reading</b> (Expanding, Flat, Mixed, Softening, Contracting) is a judgement that sums up the sector's indicators. The underlying numbers and comparisons are on the Indicators tab, so you can form your own view.</p>
         <a href="#indicators" data-goto="indicators" style="font-size:14px;font-weight:600">See all indicators →</a>
       </div>
@@ -132,7 +140,7 @@
 
   <section id="methodology" hidden>
     <h1>Methodology</h1>
-    <p class="lead" style="max-width:820px;margin-top:12px">Monthly business surveys give the first read, official statistics confirm levels a few weeks later. Our reading per sector is a judgement: where the indicators point the same way we call it Expanding or Contracting, where they point different ways we call it Mixed or Softening. The numbers behind it are always shown on the Indicators tab.</p>
+    <p class="lead" style="max-width:820px;margin-top:12px">Monthly business surveys give the first read, official statistics confirm levels a few weeks later. Our reading per sector is a judgement: where the indicators point the same way we call it Expanding or Contracting, where they point different ways we call it Mixed or Softening. The numbers behind it are always shown on the Indicators tab. Confidence per sector is calculated, not judged: start at High with 3 or more indicators, Medium with 2, Low with 1; one step down if the indicators point in different directions (rising bankruptcies count as pointing down); one step down if any of the sector's sources is overdue.</p>
     <div class="method" id="method" style="margin-top:18px"></div>
   </section>
   <section id="sources" hidden>
@@ -260,6 +268,37 @@ const ICONS = {
   'Cafés & restaurants': '<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/>',
   'Small independent retail': '<path d="M4 9 5.5 4h13L20 9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5 11v9h14v-9"/><path d="M10 20v-5h4v5"/>'
 };
+// ---- Confidence: computed from the indicator table, never set by hand ----
+// 1) Start from the number of indicators: 3+ = High, 2 = Medium, 1 = Low.
+// 2) One step down if the indicators point in different directions
+//    (indicators where "up" is bad, like bankruptcies, are counted reversed).
+// 3) One step down if any of the sector's sources is overdue (stale data).
+const REVERSED = ['Business bankruptcies'];
+const LEVELS = ['Low', 'Medium', 'High'];
+function sectorEvidence() {
+  const out = {}; let cur = '';
+  DATA.indicators.forEach(r => {
+    if (r[0]) cur = r[0];
+    (out[cur] = out[cur] || []).push(r);
+  });
+  const res = {};
+  Object.entries(out).forEach(([name, rows]) => {
+    const dirs = rows.map(r => {
+      let d = { '↑': 1, '→': 0, '↓': -1 }[r[5]];
+      return REVERSED.includes(r[1]) ? -d : d;
+    });
+    const mixed = dirs.includes(1) && dirs.includes(-1);
+    const stale = rows.some(r => /^Overdue/.test(r[8] || ''));
+    let lvl = rows.length >= 3 ? 2 : rows.length === 2 ? 1 : 0;
+    const reasons = [];
+    if (mixed) { lvl--; reasons.push('indicators point different ways'); }
+    if (stale) { lvl--; reasons.push('some data is overdue'); }
+    res[name] = { n: rows.length, level: Math.max(0, lvl), reasons };
+  });
+  return res;
+}
+const EVIDENCE = sectorEvidence();
+
 DATA.sectors.forEach(s => {
   const tile = el('div', { className: 'tile' });
   const head = el('div', { className: 'head' });
@@ -269,7 +308,15 @@ DATA.sectors.forEach(s => {
   const arr = el('span', { className: 'arrow' }, s.arrow); arr.setAttribute('aria-hidden', 'true');
   const movedWord = { '↑': 'Moving up', '→': 'Holding steady', '↓': 'Moving down' }[s.arrow];
   const reading = el('span', { className: 'signal' }); reading.append(el('small', {}, 'Our reading: '), document.createTextNode(s.signal));
-  tile.append(head, arr, el('span', { className: 'moved' }, movedWord), reading, el('span', { className: 'text' }, s.text));
+  const ev = EVIDENCE[s.name] || { n: 0, level: 0, reasons: [] };
+  const conf = el('div', { className: 'conf' });
+  const meter = el('span', { className: 'meter' }); meter.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 3; i++) meter.append(el('span', { className: i <= ev.level ? 'on' : '' }));
+  const confText = el('span', {}); confText.append(el('b', {}, 'Confidence: ' + LEVELS[ev.level]));
+  conf.append(el('span', { className: 'basis' }, 'Based on ' + ev.n + ' indicator' + (ev.n === 1 ? '' : 's')), el('span', { className: 'cl' }));
+  conf.lastChild.append(meter, confText);
+  if (ev.reasons.length) conf.append(el('span', { className: 'why' }, 'Lower because ' + ev.reasons.join(' and ') + '.'));
+  tile.append(head, arr, el('span', { className: 'moved' }, movedWord), reading, el('span', { className: 'text' }, s.text), conf);
   tiles.append(tile);
 });
 
