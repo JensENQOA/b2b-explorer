@@ -149,7 +149,7 @@
   </section>
   <section id="voices" hidden>
     <h1>Industry voices</h1>
-    <p class="lead" style="max-width:880px;margin-top:12px">What listed furniture companies and market trackers say about demand in each sector, summarised from their latest public quarterly reports and earnings calls. Each point links to its source. Companies only report on the parts of the market they serve, so not every sector is covered.</p>
+    <p class="lead" style="max-width:880px;margin-top:12px">What the large furniture and interior suppliers say about demand in each sector, summarised from their latest public reports and earnings calls. Where furniture makers do not comment on a sector, the biggest suppliers of other interior products (flooring, kitchen equipment, shopfitting) and specialist trackers are used instead, and each card says what the company sells. Each point links to its source.</p>
     <div id="voicesBySector" style="margin-top:20px;display:flex;flex-direction:column;gap:22px"></div>
     <h2 style="margin:34px 0 12px;font-size:22px;color:var(--navy);font-family:var(--serif)">By company</h2>
     <div id="voicesByCompany" class="contacts"></div>
@@ -258,6 +258,58 @@ const DATA = {
         ['Independent hotels', 'Named hotel projects with Hilton, Marriott, Rosewood and Under Canvas.'],
         ['Cafés & restaurants', 'Also winning furniture contracts in food and beverage, alongside gaming, education and sports venues.'],
         ['Residential construction', 'Management described the US housing market as getting worse, while furniture demand still grew.']
+      ] },
+    { company: 'Interface', what: 'Commercial flooring (carpet tile, LVT) for offices, hotels, education and healthcare, worldwide', report: 'Q3 2026 results and earnings call', date: '6 Nov 2026',
+      url: 'https://investors.interface.com/news/news-details/2026/Interface-Reports-Third-Quarter-2026-Results/default.aspx',
+      points: [
+        ['Offices & staff areas', 'Corporate office billings rose 2%, helped by renovation activity, demand for Class A space and people returning to the office.', 'https://www.tradingkey.com/news/transcripts/262294210-'],
+        ['Offices & staff areas', 'Orders in Europe, Africa, Asia and Australia fell 7% as the European economy softened.', 'https://ca.investing.com/news/company-news/interface-inc-tile-q3-2026-earnings-call-highlights-margin-expansion-and-doubledigit-eps--4940925']
+      ] },
+    { company: 'Kinnarps', what: 'Office and public-space furniture, Sweden-based, privately owned (no quarterly reports)', report: 'Latest annual accounts, fiscal year Sep 2024–Aug 2025 (filed Apr 2026)', date: 'Apr 2026',
+      url: 'https://www.ratsit.se/5564072964-Kinnarps_Sverige_Forsaljning_AB',
+      points: [
+        ['Offices & staff areas', 'Kinnarps\' Swedish sales company reported 7% lower revenue in its latest fiscal year (to Aug 2025). Older data than the listed companies; Kinnarps publishes no quarterly figures.']
+      ] },
+    { company: 'Hooker Furnishings', what: 'Furniture for homes and for hotels (project-based hospitality business), US', report: 'Q2 fiscal 2027 results (quarter to 2 Aug 2026)', date: '11 Sep 2026',
+      url: 'https://investors.hookerfurnishings.com/static-files/c6412235-a205-4aa6-8dde-638718ff0955',
+      points: [
+        ['Independent hotels', 'Results in its hospitality business reflected softer hotel industry demand and the timing of projects.'],
+        ['Independent hotels', 'Total order backlog was 6.2% higher than a year earlier, though hospitality orders swing with large individual projects.', 'https://www.sec.gov/Archives/edgar/data/1077688/000118518526003941/hoft10q080226.htm']
+      ] },
+    { company: 'Lodging Econometrics (hotel pipeline tracker)', what: 'Tracks hotel construction, renovation and conversion projects worldwide', report: 'Q2 2026 global pipeline report; Q3 2026 interview', date: 'Aug–Nov 2026',
+      url: 'https://lodgingmagazine.com/lodging-econometrics-global-hotel-construction-pipeline-reaches-record-high-project-count-in-q2-2026/',
+      points: [
+        ['Independent hotels', 'Hotel renovations and brand conversions worldwide reached 3,760 projects, up 8% on a year earlier; projects in early planning hit a record high.'],
+        ['Independent hotels', 'Around 4,300 US hotels face costly renovations, which pushes some owners to sell rather than refurbish.', 'https://www.youtube.com/watch?v=ddhYVXp3KCM']
+      ] },
+    { company: 'Middleby', what: 'Commercial kitchen and beverage equipment for restaurants, cafés and convenience stores, worldwide', report: 'Q3 2026 results and earnings call', date: '5 Nov 2026',
+      url: 'https://www.fool.com/earnings/call-transcripts/2026/11/05/middleby-corp-midd-q3-2026-earnings-call-transcript/',
+      points: [
+        ['Cafés & restaurants', 'Record quarter with 7.7% organic growth; customers\' new store opening pipeline for next year is described as the most robust in several years.'],
+        ['Cafés & restaurants', 'Casual and fast casual dining performed well; new store development by quick-service chains is increasingly international in 2027.', 'https://www.gurufocus.com/news/9177122/the-middleby-corp-midd-q3-2026-earnings-call-highlights-record-revenue-raised-guidance-and-aggressive-buybacks-signal-strong-momentum'],
+        ['Small independent retail', 'Convenience stores, where Middleby sells beverage, ice and rapid-cook equipment, also performed well.', 'https://www.gurufocus.com/news/9177122/the-middleby-corp-midd-q3-2026-earnings-call-highlights-record-revenue-raised-guidance-and-aggressive-buybacks-signal-strong-momentum']
+      ] },
+    { company: 'Brinker International / Chili\'s (restaurant chain, buyer side)', what: 'Restaurant operator; included as a signal of refurbishment demand from the buyer side', report: 'Fiscal 2026 results commentary', date: 'Sep 2026',
+      url: 'https://finance.yahoo.com/small-business/articles/chili-turnaround-clears-way-restaurant-124654173.html',
+      points: [
+        ['Cafés & restaurants', 'Chili\'s has 70 remodels in progress for fiscal 2027 and plans to renovate about 10% of its restaurants every year from fiscal 2028.']
+      ] },
+    { company: 'Mohawk Industries', what: 'Flooring for new homes, renovation and commercial buildings, US and Europe', report: 'Q3 2026 results and earnings call', date: '30 Oct 2026',
+      url: 'https://www.fool.com/earnings/call-transcripts/2026/10/30/mohawk-mhk-q3-2026-earnings-call-transcript/',
+      points: [
+        ['Residential construction', 'The US builder market keeps softening: single-family starts have fallen with higher mortgage rates and lower builder confidence.'],
+        ['Residential construction', 'Demand weakened at the end of the quarter and stayed soft in October, especially in the builder and multifamily channels.', 'https://www.tradingkey.com/news/transcripts/262261662-'],
+        ['Residential construction', 'In Europe, residential activity and showroom traffic remain weak, while commercial projects hold up better.', 'https://gloom.sh/stocks/mhk/transcripts/q3-2026']
+      ] },
+    { company: 'umdasch The Store Makers', what: 'Shopfitting and store interiors, Austria-based, privately owned', report: 'Project news', date: 'Aug–Nov 2026',
+      url: 'https://umdaschgroup.com/en/news-thema/umdasch-the-store-makers/',
+      points: [
+        ['Small independent retail', 'Recent projects are mostly modernisations of existing stores carried out while shops stay open (garden centres, pet stores, supermarkets), rather than new openings. No overall demand figures are published.']
+      ] },
+    { company: 'IndexBox (market tracker)', what: 'Market research on shopfitting materials', report: 'Customized shopfitting materials outlook', date: 'Jul 2026',
+      url: 'https://www.indexbox.io/blog/customized-shopfitting-materials-market-forecast-points-higher-toward-2035-driven-by-retail-experience-investments/',
+      points: [
+        ['Small independent retail', 'Estimates that retailers in North America and Europe remodel about 8–10% of their stores every year, a steady base of fit-out demand.']
       ] },
     { company: 'Interconnection Consulting (market tracker)', what: 'European office furniture market tracking', report: 'IC Market Tracking Office Furniture 2026 (press release)', date: 'Sep 2026',
       url: 'https://www.interconnectionconsulting.com/en/news/european-office-furniture-grows-by-1-3-in-2026/',
@@ -446,7 +498,9 @@ DATA.sectors.forEach(sec => {
   const h = el('h2'); h.style.display = 'flex'; h.style.alignItems = 'center'; h.style.gap = '10px'; h.style.color = col;
   const ic = el('span'); ic.style.cssText = 'width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:' + tint(col, .12);
   ic.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="' + col + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[sec.name] || '') + '</svg>';
-  h.append(ic, document.createTextNode(sec.name + ' (' + items.length + ')')); box.append(h);
+  const nComp = new Set(items.map(i => i.v.company)).size;
+  h.append(ic, document.createTextNode(sec.name)); box.append(h);
+  box.append(el('span', { className: 'note', style: 'margin:-6px 0 4px' }, nComp + ' compan' + (nComp === 1 ? 'y' : 'ies') + ' / trackers · ' + items.length + ' points'));
   if (!items.length) { box.append(el('p', { className: 'note', style: 'margin:0' }, 'No listed furniture company comments directly on this sector in its latest report.')); vbs.append(box); return; }
   const ul = el('ul'); ul.style.cssText = 'margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.45';
   items.forEach(({ v, text, link }) => {
