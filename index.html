@@ -76,25 +76,6 @@
   .method .src{display:flex;justify-content:space-between;gap:16px;font-size:14px;border-top:1px solid #EEF1F5;padding-top:8px}
   .method .src b{font-weight:600}
   .method .src span{color:var(--body);text-align:right}
-  .vgroup h2{display:flex;align-items:center;gap:10px;margin:0 0 12px;font-size:20px;color:var(--navy)}
-  .vgroup h2 .icon{width:36px;height:36px;border-radius:9px;background:#E8ECF3;display:flex;align-items:center;justify-content:center}
-  .vgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-  .vcard{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
-  .vthumb{position:relative;aspect-ratio:16/9;background:#1F2A44;border:0;padding:0;cursor:pointer;display:block;width:100%}
-  .vthumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:.9}
-  .vthumb .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-  .vthumb .play span{width:60px;height:60px;border-radius:50%;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center}
-  .vthumb iframe{width:100%;height:100%;border:0;display:block}
-  .vnothumb{aspect-ratio:16/9;background:#E8ECF3;color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-weight:700;text-decoration:none}
-  .vbody{padding:14px 16px;display:flex;flex-direction:column;gap:6px}
-  .vbody .vt{font-weight:700;color:var(--ink);font-size:15px;line-height:1.35}
-  .vbody .vs{font-size:14px;color:var(--body)}
-  .vbody .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-  .vbody .tag{font-size:12px;font-weight:600;color:var(--navy);background:#E8ECF3;border-radius:999px;padding:2px 9px}
-  .upcoming{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;font-size:14px}
-  .upcoming b{display:block;font-size:15px}
-  @media (max-width:1100px){ .vgrid,.upcoming{grid-template-columns:1fr 1fr} }
-  @media (max-width:640px){ .vgrid,.upcoming{grid-template-columns:1fr} }
   .contacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
   .contacts .card{gap:8px}
   .contacts .pub{font-size:14px;color:var(--muted);margin-top:-6px}
@@ -122,7 +103,6 @@
     <button role="tab" data-tab="cockpit" aria-selected="true">Cockpit</button>
     <button role="tab" data-tab="indicators" aria-selected="false">Indicators</button>
     <button role="tab" data-tab="methodology" aria-selected="false">Methodology</button>
-    <button role="tab" data-tab="videos" aria-selected="false">Analyst videos</button>
     <button role="tab" data-tab="sources" aria-selected="false">Sources &amp; contacts</button>
   </nav>
   <div class="asof" id="asof"></div>
@@ -166,12 +146,6 @@
     <p class="lead" style="max-width:820px;margin-top:12px">Monthly business surveys give the first read, official statistics confirm levels a few weeks later. Our reading per sector is a judgement: where the indicators point the same way we call it Expanding or Contracting, where they point different ways we call it Mixed or Softening. The numbers behind it are always shown on the Indicators tab. Confidence per sector is calculated, not judged: start at High with 3 or more indicators, Medium with 2, Low with 1; one step down if the indicators point in different directions (rising bankruptcies count as pointing down); one step down if any of the sector's sources is overdue.</p>
     <div class="method" id="method" style="margin-top:18px"></div>
   </section>
-  <section id="videos" hidden>
-    <h1>Analyst videos</h1>
-    <p class="lead" style="max-width:860px;margin-top:12px">Recent analyst interviews about the conditions that drive furniture purchases in each sector: new construction, renovations and refurbishments, office space demand, and openings. Only videos that are free to watch without logging in or registering are included. General market commentary is left out. Click a YouTube card to play it here; other items open on the publisher's site. Most coverage is US-based.</p>
-    <div id="videoList" style="margin-top:18px;display:flex;flex-direction:column;gap:28px"></div>
-  </section>
-
   <section id="sources" hidden>
     <h1>Sources &amp; contacts</h1>
     <p class="lead" style="max-width:820px;margin-top:12px">Where each indicator comes from, where to find the latest release, and who to contact with questions about the data. Contact details are taken from each publisher's own website.</p>
@@ -242,15 +216,6 @@ const DATA = {
       ['Retail trade volume', 'Eurostat · EU27 · monthly', 'https://ec.europa.eu/eurostat/databrowser/view/sts_trtu_m/default/table'],
       ['Business Formation Statistics', 'US Census · US · monthly', 'https://www.census.gov/econ/bfs/index.html'],
       ['Registrations & bankruptcies', 'Eurostat · ≈25 countries · quarterly', 'https://ec.europa.eu/eurostat/databrowser/view/sts_rb_q/default/table'] ] }
-  ],
-  // Analyst videos. kind: Video / Webinar / Podcast. media: Trade media / Business media / Industry body.
-  // youtube: the video id if it is on YouTube (then it can play on the page).
-  videos: [
-    { sector: 'Residential construction', title: 'Dodge Quarterly Construction Outlook: Big Projects, Big Inflation', who: 'Eric Gaus, Chief Economist, Dodge Construction Network', outlet: 'Dodge Construction Network', kind: 'Video', media: 'Trade media', date: 'Nov 2026', topic: 'Construction starts heading into 2027', youtube: 'JN1Tv3LmfdU', url: 'https://www.youtube.com/watch?v=JN1Tv3LmfdU' },
-    { sector: 'Residential construction', title: 'Construction Economy Brief, November 2026', who: 'Devin Bell, Associate Economist, ConstructConnect', outlet: 'ConstructConnect', kind: 'Video', media: 'Trade media', date: 'Nov 2026', topic: 'Construction starts and costs', url: 'https://news.constructconnect.com/construction-economy-brief-for-november-2026-decoding-the-construction-starts-and-inflation-data' },
-    { sector: 'Independent hotels', title: 'Q3 global hotel construction pipeline and the renovation wave', who: 'Bruce Ford, SVP, Lodging Econometrics', outlet: 'YouTube interview', kind: 'Video', media: 'Trade media', date: 'Nov 2026', topic: 'Hotel construction, renovations and conversions', youtube: 'ddhYVXp3KCM', url: 'https://www.youtube.com/watch?v=ddhYVXp3KCM' },
-    { sector: 'Offices & staff areas', title: 'Office Sector Recovery Sustains Momentum', who: 'John Chang, Marcus & Millichap', outlet: 'Marcus & Millichap', kind: 'Video', media: 'Trade media', date: 'May 2026', topic: 'Return to office and office space demand', youtube: 'LfyTt612dvM', url: 'https://www.youtube.com/watch?v=LfyTt612dvM' },
-    { sector: 'Offices & staff areas', title: "JLL CEO: U.S. office market showing 'very solid growth'", who: 'Christian Ulbrich, CEO, JLL', outlet: 'CNBC, Squawk on the Street', kind: 'Video', media: 'Business media', date: 'Jul 2026', topic: 'Office leasing demand', url: 'https://www.cnbc.com/video/2026/07/30/jll-ceo-office-market-in-the-u-s-showing-very-solid-growth.html' }
   ],
   // Contact details as published by each source (checked Dec 2026).
   contacts: [
@@ -419,44 +384,6 @@ DATA.contacts.forEach(c => {
   card.append(dl);
   if (c.note) card.append(el('span', { className: 'note' }, c.note));
   contacts.append(card);
-});
-
-const vlist = document.getElementById('videoList');
-const svgIcon = (name, size) => '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="' + (SECTOR_COLOR[name] || '#1F2A44') + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
-DATA.sectors.forEach(sec => {
-  const items = DATA.videos.filter(v => v.sector === sec.name);
-  const g = el('div', { className: 'vgroup' });
-  const h = el('h2'); const ic = el('span', { className: 'icon' }); ic.innerHTML = svgIcon(sec.name, 22);
-  ic.style.background = tint(SECTOR_COLOR[sec.name] || '#1F2A44', .12); h.style.color = SECTOR_COLOR[sec.name] || '';
-  h.append(ic, document.createTextNode(sec.name)); g.append(h);
-  if (!items.length) { g.append(el('p', { className: 'note' }, 'No recent free video found that focuses on openings, refurbishments or fit-out in this sector.')); vlist.append(g); return; }
-  const grid = el('div', { className: 'vgrid' });
-  items.forEach(v => {
-    const card = el('div', { className: 'vcard' });
-    if (v.youtube) {
-      const btn = el('button', { className: 'vthumb', type: 'button' }); btn.setAttribute('aria-label', 'Play: ' + v.title);
-      btn.append(el('img', { src: 'https://i.ytimg.com/vi/' + v.youtube + '/hqdefault.jpg', alt: '', loading: 'lazy' }));
-      const play = el('span', { className: 'play' }); play.innerHTML = '<span><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span>';
-      btn.append(play);
-      btn.addEventListener('click', () => {
-        const f = el('iframe', { src: 'https://www.youtube-nocookie.com/embed/' + v.youtube + '?autoplay=1', title: v.title, allow: 'autoplay; encrypted-media; picture-in-picture; fullscreen' });
-        f.setAttribute('allowfullscreen', '');
-        const wrap = el('div', { className: 'vthumb' }); wrap.append(f); btn.replaceWith(wrap);
-      });
-      card.append(btn);
-    } else {
-      const a = el('a', { className: 'vnothumb', href: v.url, target: '_blank', rel: 'noopener noreferrer' });
-      a.innerHTML = '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#1F2A44" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (v.kind === 'Podcast' ? '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>' : '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m10 9 5 3-5 3z"/>') + '</svg>';
-      a.append(document.createTextNode((v.kind === 'Podcast' ? 'Listen' : 'Watch') + ' on ' + v.outlet.split(',')[0]));
-      card.append(a);
-    }
-    const body = el('div', { className: 'vbody' });
-    const t = el('a', { className: 'vt', href: v.url, target: '_blank', rel: 'noopener noreferrer' }, v.title);
-    const tags = el('div', { className: 'tags' }); [v.kind, v.media, v.date].forEach(x => tags.append(el('span', { className: 'tag' }, x)));
-    body.append(t, el('span', { className: 'vs' }, v.who + ' · ' + v.outlet), el('span', { className: 'vs' }, 'Topic: ' + v.topic), tags);
-    card.append(body); grid.append(card);
-  });
-  g.append(grid); vlist.append(g);
 });
 
 function show(tab) {
