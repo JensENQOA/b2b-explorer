@@ -66,6 +66,14 @@
   .method .src{display:flex;justify-content:space-between;gap:16px;font-size:14px;border-top:1px solid #EEF1F5;padding-top:8px}
   .method .src b{font-weight:600}
   .method .src span{color:var(--body);text-align:right}
+  .contacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .contacts .card{gap:8px}
+  .contacts .pub{font-size:14px;color:var(--muted);margin-top:-6px}
+  .contacts .used{font-size:14px;color:var(--body)}
+  .contacts dl{margin:4px 0 0;display:grid;grid-template-columns:120px 1fr;gap:6px 12px;font-size:14px;border-top:1px solid #EEF1F5;padding-top:10px}
+  .contacts dt{font-weight:600;color:var(--ink)}
+  .contacts dd{margin:0;color:var(--body);overflow-wrap:anywhere}
+  @media (max-width:1100px){ .contacts{grid-template-columns:1fr} }
 
   @media (max-width:1100px){ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))} .row2{flex-direction:column} .howto{flex:auto} }
   @media (max-width:640px){
@@ -85,6 +93,7 @@
     <button role="tab" data-tab="cockpit" aria-selected="true">Cockpit</button>
     <button role="tab" data-tab="indicators" aria-selected="false">Indicators</button>
     <button role="tab" data-tab="methodology" aria-selected="false">Methodology</button>
+    <button role="tab" data-tab="sources" aria-selected="false">Sources &amp; contacts</button>
   </nav>
   <div class="asof" id="asof"></div>
 </header>
@@ -124,6 +133,11 @@
     <h1>Methodology</h1>
     <p class="lead" style="max-width:820px;margin-top:12px">Monthly business surveys give the first read, official statistics confirm levels a few weeks later. Where indicators agree a sector is Expanding or Contracting; where they disagree it is Mixed.</p>
     <div class="method" id="method" style="margin-top:18px"></div>
+  </section>
+  <section id="sources" hidden>
+    <h1>Sources &amp; contacts</h1>
+    <p class="lead" style="max-width:820px;margin-top:12px">Where each indicator comes from, where to find the latest release, and who to contact with questions about the data. Contact details are taken from each publisher's own website.</p>
+    <div class="contacts" id="contacts" style="margin-top:18px"></div>
   </section>
 </main>
 
@@ -190,6 +204,43 @@ const DATA = {
       ['Retail trade volume', 'Eurostat · EU27 · monthly'],
       ['Business Formation Statistics', 'US Census · US · monthly'],
       ['Registrations & bankruptcies', 'Eurostat · ≈25 countries · quarterly'] ] }
+  ],
+  // Contact details as published by each source (checked Dec 2026).
+  contacts: [
+    { name: 'PMI surveys (Construction, Composite, Global)', publisher: 'S&P Global Market Intelligence (with HCOB and J.P.Morgan)',
+      used: 'Residential construction · Offices & staff areas',
+      links: [['Website', 'https://www.pmi.spglobal.com']],
+      contact: [['Press', 'press.mi@spglobal.com']],
+      note: 'Headline figures and press releases are free; full time series need a subscription.' },
+    { name: 'New Residential Construction (housing starts & permits)', publisher: 'U.S. Census Bureau & HUD',
+      used: 'Residential construction',
+      links: [['Data', 'https://www.census.gov/construction/nrc'], ['Release calendar', 'https://www.census.gov/economic-indicators/']],
+      contact: [['Data questions', 'eid.rcb.customer.service@census.gov'], ['Media', 'pio@census.gov · +1 301-763-3030']] },
+    { name: 'World Tourism Barometer', publisher: 'UN Tourism (Madrid)',
+      used: 'Independent hotels',
+      links: [['Data', 'https://www.untourism.int/un-tourism-world-tourism-barometer-data'], ['Contact page', 'https://www.untourism.int/contact-us']],
+      contact: [['Statistics', 'statistics@untourism.int'], ['General', 'info@untourism.int']],
+      note: 'Published a few times a year; full statistical annex is for members.' },
+    { name: 'Eurostat (tourism nights, retail trade, registrations & bankruptcies)', publisher: 'Eurostat, European Commission (Luxembourg)',
+      used: 'Independent hotels · Cafés & restaurants · Small independent retail',
+      links: [['Nights (tour_occ_nim)', 'https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nim/default/table'],
+              ['Retail (sts_trtu_m)', 'https://ec.europa.eu/eurostat/databrowser/view/sts_trtu_m/default/table'],
+              ['Registrations & bankruptcies (sts_rb_q)', 'https://ec.europa.eu/eurostat/databrowser/view/sts_rb_q/default/table'],
+              ['User support', 'https://ec.europa.eu/eurostat/web/main/contact-us/user-support']],
+      contact: [['Data questions', 'User support form (link above), answered in any EU language'], ['Media', 'eurostat-mediasupport@ec.europa.eu']] },
+    { name: 'Back to Work Barometer (office attendance)', publisher: 'Kastle Systems',
+      used: 'Offices & staff areas',
+      links: [['Weekly data', 'https://www.kastle.com/safety-wellness/getting-america-back-to-work/']],
+      contact: [['Questions', 'Use the "Contact Us" link on the Barometer page']],
+      note: 'Covers 10 US metro areas; a private company source, free to view.' },
+    { name: 'Advance Monthly Retail & Food Services Sales', publisher: 'U.S. Census Bureau',
+      used: 'Cafés & restaurants',
+      links: [['Data', 'https://www.census.gov/retail/index.html'], ['Contact page', 'https://www.census.gov/retail/contact.html']],
+      contact: [['Data questions', 'eid.retail.indicator.branch@census.gov · +1 301-763-2713'], ['Media', 'pio@census.gov · +1 301-763-3030']] },
+    { name: 'Business Formation Statistics (new business applications)', publisher: 'U.S. Census Bureau',
+      used: 'Small independent retail',
+      links: [['Data', 'https://www.census.gov/econ/bfs/index.html']],
+      contact: [['Data questions', 'eid.bfs@census.gov'], ['Media', 'pio@census.gov · +1 301-763-3030']] }
   ]
 };
 /* ========================================================== */
@@ -243,6 +294,29 @@ DATA.method.forEach(m => {
   c.append(el('h2', {}, m.sector));
   m.sources.forEach(([n, meta]) => { const s = el('div', { className: 'src' }); s.append(el('b', {}, n), el('span', {}, meta)); c.append(s); });
   meth.append(c);
+});
+
+const contacts = document.getElementById('contacts');
+DATA.contacts.forEach(c => {
+  const card = el('div', { className: 'card' });
+  card.append(el('h2', {}, c.name), el('span', { className: 'pub' }, c.publisher), el('span', { className: 'used' }, 'Used for: ' + c.used));
+  const dl = el('dl');
+  c.links.forEach(([label, url]) => {
+    const dd = el('dd'); const a = el('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, url.replace(/^https?:\/\//, ''));
+    dd.append(a); dl.append(el('dt', {}, label), dd);
+  });
+  c.contact.forEach(([label, val]) => {
+    const dd = el('dd');
+    const email = val.match(/[\w.+-]+@[\w.-]+\.[a-z]{2,}/i);
+    if (email) {
+      const i = val.indexOf(email[0]);
+      dd.append(document.createTextNode(val.slice(0, i)), el('a', { href: 'mailto:' + email[0] }, email[0]), document.createTextNode(val.slice(i + email[0].length)));
+    } else { dd.textContent = val; }
+    dl.append(el('dt', {}, label), dd);
+  });
+  card.append(dl);
+  if (c.note) card.append(el('span', { className: 'note' }, c.note));
+  contacts.append(card);
 });
 
 function show(tab) {
