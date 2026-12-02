@@ -4,8 +4,9 @@
 
 export async function onRequest(context) {
   const { request, env } = context;
-  const user = env.BASIC_USER;
-  const pass = env.BASIC_PASS;
+  // Trim stray spaces/line breaks that can sneak in when pasting into the dashboard.
+  const user = (env.BASIC_USER || '').trim();
+  const pass = (env.BASIC_PASS || '').trim();
 
   // Fail closed: if the credentials have not been set up yet, show nothing.
   if (!user || !pass) {
@@ -17,9 +18,13 @@ export async function onRequest(context) {
 
   if (scheme === 'Basic' && encoded) {
     let decoded = '';
-    try { decoded = atob(encoded); } catch (e) { decoded = ''; }
+    try {
+      // Decode as UTF-8 so letters like å, ä, ö work.
+      const bytes = Uint8Array.from(atob(encoded), c => c.charCodeAt(0));
+      decoded = new TextDecoder('utf-8').decode(bytes);
+    } catch (e) { decoded = ''; }
     const i = decoded.indexOf(':');
-    if (i > -1 && safeEqual(decoded.slice(0, i), user) && safeEqual(decoded.slice(i + 1), pass)) {
+    if (i > -1 && safeEqual(decoded.slice(0, i).trim(), user) && safeEqual(decoded.slice(i + 1).trim(), pass)) {
       const response = await context.next();
       const out = new Response(response.body, response);
       out.headers.set('Cache-Control', 'private, no-store');
