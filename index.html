@@ -165,12 +165,8 @@
   </section>
   <section id="videos" hidden>
     <h1>Analyst videos</h1>
-    <p class="lead" style="max-width:860px;margin-top:12px">Recent interviews, webinars and podcasts where economists and analysts discuss the outlook for each sector, from trade media and broad business media. Click a YouTube card to play it here; other items open on the publisher's site. Most coverage is US-based.</p>
+    <p class="lead" style="max-width:860px;margin-top:12px">Recent analyst interviews about the conditions that drive furniture purchases in each sector: new construction, renovations and refurbishments, office space demand, and openings. Only videos that are free to watch without logging in or registering are included. General market commentary is left out. Click a YouTube card to play it here; other items open on the publisher's site. Most coverage is US-based.</p>
     <div id="videoList" style="margin-top:18px;display:flex;flex-direction:column;gap:28px"></div>
-    <div class="card" style="margin-top:28px">
-      <h2>Coming up</h2>
-      <div id="upcoming" class="upcoming"></div>
-    </div>
   </section>
 
   <section id="sources" hidden>
@@ -247,22 +243,11 @@ const DATA = {
   // Analyst videos. kind: Video / Webinar / Podcast. media: Trade media / Business media / Industry body.
   // youtube: the video id if it is on YouTube (then it can play on the page).
   videos: [
-    { sector: 'Residential construction', title: 'Dodge Quarterly Construction Outlook: Big Projects, Big Inflation', who: 'Eric Gaus, Chief Economist, Dodge Construction Network', outlet: 'Dodge Construction Network', kind: 'Video', media: 'Trade media', date: 'Nov 2026', youtube: 'JN1Tv3LmfdU', url: 'https://www.youtube.com/watch?v=JN1Tv3LmfdU' },
-    { sector: 'Residential construction', title: 'Case in Point: Why your housing market could buck the 2027 outlook', who: 'Brad Case, Chief Residential Economist, Homes.com', outlet: 'Homes.com', kind: 'Video', media: 'Trade media', date: 'Nov 2026', youtube: 'aDZFXeHnZPI', url: 'https://www.youtube.com/watch?v=aDZFXeHnZPI' },
-    { sector: 'Residential construction', title: 'A key hurdle for homebuyers may stick around through 2027', who: 'Mike Fratantoni, Chief Economist, Mortgage Bankers Association', outlet: 'Fox Business', kind: 'Video', media: 'Business media', date: 'Oct 2026', url: 'https://www.foxbusiness.com/economy/key-hurdle-homebuyers-may-stick-around-through-2027' },
-    { sector: 'Residential construction', title: 'Construction Economy Brief, November 2026', who: 'Devin Bell, Associate Economist, ConstructConnect', outlet: 'ConstructConnect', kind: 'Video', media: 'Trade media', date: 'Nov 2026', url: 'https://news.constructconnect.com/construction-economy-brief-for-november-2026-decoding-the-construction-starts-and-inflation-data' },
-    { sector: 'Residential construction', title: 'The Construction Economy Outlook, Fall 2026 (on demand)', who: 'Chief economists of AIA, AGC and ConstructConnect', outlet: 'ConstructConnect', kind: 'Webinar', media: 'Trade media', date: 'Nov 2026', url: 'https://constructconnect.ondemand.goldcast.io/on-demand/3d77e815-c034-4633-b4f3-4abdff7d6cc0' },
-    { sector: 'Independent hotels', title: 'Hotel company investors have high expectations, analyst says', who: 'Mike Bellisario, Senior Research Analyst, Baird', outlet: 'CoStar News Hotels podcast', kind: 'Podcast', media: 'Trade media', date: 'Oct 2026', url: 'https://www.costar.com/article/2129366104/hotel-company-investors-have-high-expectations-for-third-quarter-results-analyst-says' },
-    { sector: 'Independent hotels', title: "US hotels are 'smooth sailing' into 2027", who: 'Jan Freitag (CoStar) and Isaac Collazo (STR)', outlet: 'Tell Me More: A Hospitality Data Podcast', kind: 'Podcast', media: 'Trade media', date: 'Aug 2026', url: 'https://www.dshhoteladvisors.com/us-hotel-forecast-2027-revpar-outlook/' },
-    { sector: 'Offices & staff areas', title: "JLL CEO: U.S. office market showing 'very solid growth'", who: 'Christian Ulbrich, CEO, JLL', outlet: "CNBC, Squawk on the Street", kind: 'Video', media: 'Business media', date: 'Jul 2026', url: 'https://www.cnbc.com/video/2026/07/30/jll-ceo-office-market-in-the-u-s-showing-very-solid-growth.html' },
-    { sector: 'Cafés & restaurants', title: 'A mid-year restaurant check-in: what consumer trends are impacting food service?', who: 'Chad Moutray, Chief Economist, National Restaurant Association', outlet: 'Restaurant Business, Take-Away with Sam Oches', kind: 'Video', media: 'Trade media', date: 'Jul 2026', youtube: 'HGWsuy6o-eM', url: 'https://www.youtube.com/watch?v=HGWsuy6o-eM' },
-    { sector: 'Cafés & restaurants', title: "The Great Divide: what the restaurant industry's economic reality means for your business", who: 'Chad Moutray, Chief Economist, National Restaurant Association', outlet: 'Fast Casual Nation', kind: 'Video', media: 'Trade media', date: 'Mar 2026', youtube: 'rm41BCOd0Mw', url: 'https://www.youtube.com/watch?v=rm41BCOd0Mw' },
-    { sector: 'Small independent retail', title: '2026 Winter Holiday Consumer Outlook webinar', who: 'Mark Mathews, Chief Economist, and Allison Zeller, NRF', outlet: 'National Retail Federation', kind: 'Webinar', media: 'Industry body', date: 'Oct 2026', url: 'https://nrf.com/video/2026-winter-holiday-consumer-outlook-webinar' }
-  ],
-  upcoming: [
-    ['8 Dec', '2027 Housing & Economic Outlook webinar with NAHB Chief Economist Robert Dietz (Pro Builder)', 'https://www.nahb.org/blog/2026/11/nahb-economic-forecast-webinar-pro-builder'],
-    ['16 Dec', 'NAR Chief Economist Lawrence Yun presents the official 2027 housing forecast', 'https://www.homes.com/news/nar-economist-holds-2027-forecast-urges-agents-to-stay-positive/55090343/'],
-    ['17 Dec', 'The 2027 CRE Outlook webinar, with CBRE Investment Management chief economist (Commercial Property Executive)', 'https://www.commercialsearch.com/news/the-2027-cre-outlook/']
+    { sector: 'Residential construction', title: 'Dodge Quarterly Construction Outlook: Big Projects, Big Inflation', who: 'Eric Gaus, Chief Economist, Dodge Construction Network', outlet: 'Dodge Construction Network', kind: 'Video', media: 'Trade media', date: 'Nov 2026', topic: 'Construction starts heading into 2027', youtube: 'JN1Tv3LmfdU', url: 'https://www.youtube.com/watch?v=JN1Tv3LmfdU' },
+    { sector: 'Residential construction', title: 'Construction Economy Brief, November 2026', who: 'Devin Bell, Associate Economist, ConstructConnect', outlet: 'ConstructConnect', kind: 'Video', media: 'Trade media', date: 'Nov 2026', topic: 'Construction starts and costs', url: 'https://news.constructconnect.com/construction-economy-brief-for-november-2026-decoding-the-construction-starts-and-inflation-data' },
+    { sector: 'Independent hotels', title: 'Q3 global hotel construction pipeline and the renovation wave', who: 'Bruce Ford, SVP, Lodging Econometrics', outlet: 'YouTube interview', kind: 'Video', media: 'Trade media', date: 'Nov 2026', topic: 'Hotel construction, renovations and conversions', youtube: 'ddhYVXp3KCM', url: 'https://www.youtube.com/watch?v=ddhYVXp3KCM' },
+    { sector: 'Offices & staff areas', title: 'Office Sector Recovery Sustains Momentum', who: 'John Chang, Marcus & Millichap', outlet: 'Marcus & Millichap', kind: 'Video', media: 'Trade media', date: 'May 2026', topic: 'Return to office and office space demand', youtube: 'LfyTt612dvM', url: 'https://www.youtube.com/watch?v=LfyTt612dvM' },
+    { sector: 'Offices & staff areas', title: "JLL CEO: U.S. office market showing 'very solid growth'", who: 'Christian Ulbrich, CEO, JLL', outlet: 'CNBC, Squawk on the Street', kind: 'Video', media: 'Business media', date: 'Jul 2026', topic: 'Office leasing demand', url: 'https://www.cnbc.com/video/2026/07/30/jll-ceo-office-market-in-the-u-s-showing-very-solid-growth.html' }
   ],
   // Contact details as published by each source (checked Dec 2026).
   contacts: [
@@ -425,7 +410,7 @@ DATA.sectors.forEach(sec => {
   const g = el('div', { className: 'vgroup' });
   const h = el('h2'); const ic = el('span', { className: 'icon' }); ic.innerHTML = svgIcon(sec.name, 22);
   h.append(ic, document.createTextNode(sec.name)); g.append(h);
-  if (!items.length) { g.append(el('p', { className: 'note' }, 'No recent analyst videos found yet.')); vlist.append(g); return; }
+  if (!items.length) { g.append(el('p', { className: 'note' }, 'No recent free video found that focuses on openings, refurbishments or fit-out in this sector.')); vlist.append(g); return; }
   const grid = el('div', { className: 'vgrid' });
   items.forEach(v => {
     const card = el('div', { className: 'vcard' });
@@ -449,13 +434,11 @@ DATA.sectors.forEach(sec => {
     const body = el('div', { className: 'vbody' });
     const t = el('a', { className: 'vt', href: v.url, target: '_blank', rel: 'noopener noreferrer' }, v.title);
     const tags = el('div', { className: 'tags' }); [v.kind, v.media, v.date].forEach(x => tags.append(el('span', { className: 'tag' }, x)));
-    body.append(t, el('span', { className: 'vs' }, v.who), el('span', { className: 'vs' }, v.outlet), tags);
+    body.append(t, el('span', { className: 'vs' }, v.who + ' · ' + v.outlet), el('span', { className: 'vs' }, 'Topic: ' + v.topic), tags);
     card.append(body); grid.append(card);
   });
   g.append(grid); vlist.append(g);
 });
-const up = document.getElementById('upcoming');
-DATA.upcoming.forEach(([d, w, u]) => { const div = el('div'); div.append(el('b', {}, d)); div.append(el('a', { href: u, target: '_blank', rel: 'noopener noreferrer' }, w)); up.append(div); });
 
 function show(tab) {
   document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
