@@ -113,7 +113,6 @@
   <section id="cockpit">
     <div class="hero">
       <h1>Cockpit</h1>
-      <p class="lead" id="summary"></p>
     </div>
     <div class="tiles" id="tiles" style="margin-top:22px"></div>
     <div class="row2" style="margin-top:22px">
@@ -152,7 +151,6 @@
    ========================================================== */
 const DATA = {
   asOf: '2 Dec 2026',
-  summary: 'Offices are still the most dynamic sector and residential construction the weakest; hotels are flat, cafés mixed and small retail softening.',
   sectors: [
     { name: 'Residential construction', signal: 'Contracting', arrow: '↓',
       text: 'Euro-area building fell at its fastest pace since April; US permits are the lowest since 2020, even though starts bounced in October.' },
@@ -252,7 +250,6 @@ const DATA = {
 const el = (tag, attrs = {}, text) => { const e = document.createElement(tag); Object.assign(e, attrs); if (text != null) e.textContent = text; return e; };
 
 document.getElementById('asof').textContent = 'Data as of ' + DATA.asOf;
-document.getElementById('summary').textContent = DATA.summary;
 
 const tiles = document.getElementById('tiles');
 // Identity colours per sector. They only tell sectors apart; they say nothing about good or bad.
