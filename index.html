@@ -30,23 +30,24 @@
   main{max-width:1400px;margin:0 auto;padding:32px 40px 56px;display:flex;flex-direction:column;gap:22px}
   h1{margin:0;font-family:var(--serif);font-weight:600;font-size:34px;color:var(--navy)}
   .lead{margin:6px 0 0;font-size:17px;color:var(--body)}
+  .hero{background:linear-gradient(100deg,#EAF1FB 0%,#EEF7F6 35%,#F3EFFA 65%,#FBEFF5 100%);border:1px solid var(--line);border-radius:14px;padding:22px 26px}
   section[hidden]{display:none}
 
   .tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
-  .tile{border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;min-height:280px;border:1px solid var(--line);background:var(--card)}
+  .tile{border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;min-height:280px;border:1px solid var(--line);border-top:6px solid var(--sc,#1F2A44);background:linear-gradient(180deg,var(--sc-faint,#fff) 0,#fff 140px)}
   .tile .arrow{font-size:56px;line-height:1;font-weight:700;color:#4A5568}
   .tile .signal{font-size:20px;font-weight:700;color:var(--navy)}
   .tile .signal small{display:block;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
   .tile .head{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:4px;border-bottom:1px solid var(--line)}
-  .tile .icon{flex:0 0 44px;width:44px;height:44px;border-radius:10px;background:#E8ECF3;color:var(--navy);display:flex;align-items:center;justify-content:center}
-  .tile .name{font-size:17px;font-weight:700;line-height:1.2;color:var(--navy)}
+  .tile .icon{flex:0 0 44px;width:44px;height:44px;border-radius:10px;background:var(--sc-soft,#E8ECF3);color:var(--sc,#1F2A44);display:flex;align-items:center;justify-content:center}
+  .tile .name{font-size:17px;font-weight:700;line-height:1.2;color:var(--sc,#1F2A44)}
   .tile .text{font-size:14px;line-height:1.45;flex:1}
   .tile .conf{display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding-top:10px;font-size:13px;color:var(--body)}
   .tile .conf .basis{font-weight:600;color:var(--ink)}
   .tile .conf .cl{display:flex;align-items:center;gap:8px}
   .tile .meter{display:inline-flex;gap:3px}
   .tile .meter span{width:14px;height:6px;border-radius:3px;background:#D5DBE4}
-  .tile .meter span.on{background:var(--navy)}
+  .tile .meter span.on{background:var(--sc,#1F2A44)}
   .tile .conf .why{font-size:12px;color:var(--muted)}
 
   .row2{display:flex;gap:18px}
@@ -129,7 +130,7 @@
 
 <main>
   <section id="cockpit">
-    <div>
+    <div class="hero">
       <h1>Cockpit</h1>
       <p class="lead" id="summary"></p>
     </div>
@@ -141,6 +142,7 @@
       </div>
       <div class="card howto">
         <h2>How to read it</h2>
+        <p><b>Colours</b> only identify the sector (blue, teal, purple, pink, brown). They do not mean good or bad.</p>
         <p><b>Arrows</b> show which way the latest number moved: ↑ up, → flat, ↓ down.</p>
         <p><b>Confidence</b> is worked out from the data, not set by hand: 3+ indicators start at High, 2 at Medium, 1 at Low. It drops one step if the indicators point different ways, and one step if any source is overdue.</p>
         <p><b>Our reading</b> (Expanding, Flat, Mixed, Softening, Contracting) is a judgement that sums up the sector's indicators. The underlying numbers and comparisons are on the Indicators tab, so you can form your own view.</p>
@@ -295,6 +297,15 @@ document.getElementById('asof').textContent = 'Data as of ' + DATA.asOf;
 document.getElementById('summary').textContent = DATA.summary;
 
 const tiles = document.getElementById('tiles');
+// Identity colours per sector. They only tell sectors apart; they say nothing about good or bad.
+const SECTOR_COLOR = {
+  'Residential construction': '#2F6DB5',
+  'Independent hotels': '#0E7C7E',
+  'Offices & staff areas': '#6B4AA6',
+  'Cafés & restaurants': '#B23A7A',
+  'Small independent retail': '#8B5A2B'
+};
+const tint = (hex, a) => { const n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; };
 // Simple line icons (stroke uses the current text colour).
 const ICONS = {
   'Residential construction': '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
@@ -336,6 +347,8 @@ const EVIDENCE = sectorEvidence();
 
 DATA.sectors.forEach(s => {
   const tile = el('div', { className: 'tile' });
+  const col = SECTOR_COLOR[s.name] || '#1F2A44';
+  tile.style.setProperty('--sc', col); tile.style.setProperty('--sc-soft', tint(col, .12)); tile.style.setProperty('--sc-faint', tint(col, .05));
   const head = el('div', { className: 'head' });
   const icon = el('span', { className: 'icon' });
   icon.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[s.name] || '') + '</svg>';
@@ -404,11 +417,12 @@ DATA.contacts.forEach(c => {
 });
 
 const vlist = document.getElementById('videoList');
-const svgIcon = (name, size) => '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="#1F2A44" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
+const svgIcon = (name, size) => '<svg width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="' + (SECTOR_COLOR[name] || '#1F2A44') + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
 DATA.sectors.forEach(sec => {
   const items = DATA.videos.filter(v => v.sector === sec.name);
   const g = el('div', { className: 'vgroup' });
   const h = el('h2'); const ic = el('span', { className: 'icon' }); ic.innerHTML = svgIcon(sec.name, 22);
+  ic.style.background = tint(SECTOR_COLOR[sec.name] || '#1F2A44', .12); h.style.color = SECTOR_COLOR[sec.name] || '';
   h.append(ic, document.createTextNode(sec.name)); g.append(h);
   if (!items.length) { g.append(el('p', { className: 'note' }, 'No recent free video found that focuses on openings, refurbishments or fit-out in this sector.')); vlist.append(g); return; }
   const grid = el('div', { className: 'vgrid' });
