@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Industry voices – B2B Future Potential Explorer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+  :root{
+    --ink:#1B2433; --navy:#1F2A44; --muted:#5B6B7D; --body:#33425A;
+    --line:#DDE2E9; --bg:#F4F6F9; --card:#FFFFFF;
+    --serif:"Source Serif 4", Cambria, Georgia, serif;
+    --sans:"Source Sans 3", Calibri, "Segoe UI", system-ui, sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:var(--sans);color:var(--ink);background:var(--bg)}
+  a{color:var(--navy)} a:hover{color:#0F1626}
+  button:focus-visible,a:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+
+  header{display:flex;align-items:center;gap:32px;flex-wrap:wrap;padding:0 40px;min-height:64px;background:var(--card);border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand span{font-family:var(--serif);font-weight:600;font-size:20px;color:var(--navy);white-space:nowrap}
+  nav{display:flex;gap:4px;align-self:stretch}
+  nav button{font:inherit;font-size:16px;font-weight:600;background:none;border:0;border-bottom:3px solid transparent;color:var(--muted);padding:0 14px;min-height:64px;cursor:pointer}
+  nav button[aria-selected="true"]{font-weight:700;color:var(--navy);border-bottom-color:var(--navy)}
+  .asof{margin-left:auto;font-size:14px;color:var(--muted)}
+
+  main{max-width:1400px;margin:0 auto;padding:32px 40px 56px;display:flex;flex-direction:column;gap:22px}
+  h1{margin:0;font-family:var(--serif);font-weight:600;font-size:34px;color:var(--navy)}
+  .lead{margin:6px 0 0;font-size:17px;color:var(--body)}
+  .hero{background:linear-gradient(100deg,#EAF1FB 0%,#EEF7F6 35%,#F3EFFA 65%,#FBEFF5 100%);border:1px solid var(--line);border-radius:14px;padding:22px 26px}
+  section[hidden]{display:none}
+
+  .tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
+  .tile{border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:8px;min-height:280px;border:1px solid var(--line);border-top:6px solid var(--sc,#1F2A44);background:linear-gradient(180deg,var(--sc-faint,#fff) 0,#fff 140px)}
+  .tile .arrow{font-size:56px;line-height:1;font-weight:700;color:#4A5568}
+  .tile .signal{font-size:20px;font-weight:700;color:var(--navy)}
+  .tile .signal small{display:block;font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+  .tile .head{display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+  .tile .icon{flex:0 0 44px;width:44px;height:44px;border-radius:10px;background:var(--sc-soft,#E8ECF3);color:var(--sc,#1F2A44);display:flex;align-items:center;justify-content:center}
+  .tile .name{font-size:17px;font-weight:700;line-height:1.2;color:var(--sc,#1F2A44)}
+  .tile .text{font-size:14px;line-height:1.45;flex:1}
+  .tile .conf{display:flex;flex-direction:column;gap:4px;border-top:1px solid var(--line);padding-top:10px;font-size:13px;color:var(--body)}
+  .tile .conf .basis{font-weight:600;color:var(--ink)}
+  .tile .conf .cl{display:flex;align-items:center;gap:8px}
+  .tile .meter{display:inline-flex;gap:3px}
+  .tile .meter span{width:14px;height:6px;border-radius:3px;background:#D5DBE4}
+  .tile .meter span.on{background:var(--sc,#1F2A44)}
+  .tile .conf .why{font-size:12px;color:var(--muted)}
+
+  .row2{display:flex;gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 24px;display:flex;flex-direction:column;gap:12px}
+  .card h2{margin:0;font-size:16px;font-weight:700;color:var(--navy)}
+  .releases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .releases b{display:block;font-size:15px}
+  .releases span{font-size:14px;color:var(--body)}
+  .howto{flex:0 0 360px}
+  .howto p{margin:0;font-size:14px;line-height:1.5;color:var(--body)}
+  .tile .moved{font-size:13px;font-weight:600;color:#4A5568;margin-top:-4px}
+
+  .table{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+  .tr{display:grid;grid-template-columns:1.8fr 2.6fr 0.9fr 1.1fr 0.9fr 0.5fr 2.3fr 1.5fr;gap:12px;padding:10px 20px;border-top:1px solid #E6EAF0;font-size:15px;align-items:center;min-width:1100px}
+  .tr.head{background:var(--navy);color:#fff;font-size:14px;font-weight:700;border-top:0;padding:12px 20px}
+  .tr .sector{font-weight:700;color:var(--navy)}
+  .tr .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+  .tr .arr{text-align:center;font-size:20px;font-weight:700}
+  .tr .ctx{font-size:14px;color:var(--body)}
+  .tr .next{font-size:14px;font-weight:600;color:var(--ink)}
+  .tr .next.overdue{color:#8A5F00}
+  .note{font-size:14px;color:var(--muted)}
+
+  .method{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .method .card{gap:10px}
+  .method .src{display:flex;justify-content:space-between;gap:16px;font-size:14px;border-top:1px solid #EEF1F5;padding-top:8px}
+  .method .src b{font-weight:600}
+  .method .src span{color:var(--body);text-align:right}
+  .contacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .contacts .card{gap:8px}
+  .contacts .pub{font-size:14px;color:var(--muted);margin-top:-6px}
+  .contacts .used{font-size:14px;color:var(--body)}
+  .contacts dl{margin:4px 0 0;display:grid;grid-template-columns:120px 1fr;gap:6px 12px;font-size:14px;border-top:1px solid #EEF1F5;padding-top:10px}
+  .contacts dt{font-weight:600;color:var(--ink)}
+  .contacts dd{margin:0;color:var(--body);overflow-wrap:anywhere}
+  @media (max-width:1100px){ .contacts{grid-template-columns:1fr} }
+
+  @media (max-width:1100px){ .tiles{grid-template-columns:repeat(2,minmax(0,1fr))} .row2{flex-direction:column} .howto{flex:auto} }
+  @media (max-width:640px){
+    header{padding:0 16px;gap:8px} .asof{margin-left:0;width:100%;padding-bottom:8px}
+    main{padding:20px 16px 40px} .tiles,.method,.releases{grid-template-columns:1fr} .tile{min-height:0}
+  }
+</style>
+<style>
+  .separate{background:#FFF7E6;border:1px solid #E9C98A;border-radius:10px;padding:14px 18px;font-size:15px;line-height:1.5;color:#5A4510}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="none" stroke="#1F2A44" stroke-width="2.5" opacity="0.45"/><circle cx="20" cy="20" r="11" fill="none" stroke="#1F2A44" stroke-width="2.5" opacity="0.7"/><circle cx="20" cy="20" r="4" fill="#1F2A44"/><path d="M20 20 L35 11" stroke="#1F2A44" stroke-width="3" stroke-linecap="round"/></svg>
+    <span>Industry voices</span>
+  </div>
+  <a href="/" class="asof" style="font-weight:600">← Back to the B2B Future Potential Explorer</a>
+</header>
+<main>
+  <section>
+    <h1>Industry voices</h1>
+    <p class="separate" style="margin-top:14px"><b>Separate from the dashboard.</b> This page collects what furniture and interior suppliers say about their markets. It is their own analysis, not ours. None of it is used in the Cockpit, the indicators, "Our reading" or the confidence levels on the dashboard.</p>
+    <p class="lead" style="max-width:880px;margin-top:14px">Summarised from each company's latest public reports and earnings calls. Where furniture makers do not comment on a sector, the biggest suppliers of other interior products (flooring, kitchen equipment, shopfitting) and specialist trackers are used instead, and each card says what the company sells. Each point links to its source.</p>
+    <div id="voicesBySector" style="margin-top:20px;display:flex;flex-direction:column;gap:22px"></div>
+    <h2 style="margin:34px 0 12px;font-size:22px;color:var(--navy);font-family:var(--serif)">By company</h2>
+    <div id="voicesByCompany" class="contacts"></div>
+  </section>
+</main>
+<script>
+const DATA = {
+  sectors: ['Residential construction','Independent hotels','Offices & staff areas','Cafés & restaurants','Small independent retail'].map(name => ({ name })),
+  voices: [
+    { company: 'HNI Corporation', what: 'Office furniture (Workplace Furnishings) and residential fireplaces/hearth (Residential Building Products), US', report: 'Q3 2026 results and earnings call', date: '3 Nov 2026',
+      url: 'https://investors.hnicorp.com/news-releases/news-release-details/hni-corporation-reports-third-quarter-2026-results',
+      points: [
+        ['Offices & staff areas', 'Office furniture orders rose 6% on a year earlier, and volumes turned positive.'],
+        ['Offices & staff areas', 'Orders from large contract customers grew clearly faster than orders from small and medium-sized businesses.'],
+        ['Offices & staff areas', 'Early signals stayed encouraging: project funnel, bid quotes and design requests. Some large projects slipped later because of labour shortages.'],
+        ['Offices & staff areas', 'Expects its own (pre-Steelcase) office furniture sales to grow at a low single-digit rate in Q4 2026.'],
+        ['Residential construction', 'Residential orders grew 4%, but only because remodelling and retrofit work offset modest declines from new construction.']
+      ] },
+    { company: 'Steelcase (part of HNI since Dec 2025)', what: 'Office furniture worldwide, incl. Europe/EMEA; publishes its own workplace research', report: 'Steelcase section of HNI Q3 2026 results; Steelcase Leader Research', date: '3 Nov 2026',
+      url: 'https://finviz.com/news/414136/hni-corporation-reports-third-quarter-2026-results',
+      points: [
+        ['Offices & staff areas', 'Steelcase sales and orders improved on a year earlier in Q3 2026.'],
+        ['Offices & staff areas', 'In Steelcase\'s international markets, including Europe, geopolitical turmoil is partly offsetting the improvement; analysts describe the EMEA business as softening.', 'https://finviz.com/news/414859/hni-beats-big-and-raises-steelcase-synergy-targets-but-an-unchanged-full-year-guide-tempers-the-upside'],
+        ['Offices & staff areas', 'Steelcase\'s survey of almost 500 US decision-makers: 96% plan to update their workspaces within two years, and 70% have moved or plan to move to higher-grade buildings.', 'https://www.steelcase.com/research/articles/new-research-5-ways-your-office-will-change-by-2027/']
+      ] },
+    { company: 'MillerKnoll (Herman Miller, Knoll, HAY, Muuto)', what: 'Office and contract furniture worldwide, plus own retail', report: 'Q1 fiscal 2027 results (quarter to 29 Aug 2026)', date: '22 Sep 2026',
+      url: 'https://news.millerknoll.com/2026-09-22-MillerKnoll,-Inc-Reports-First-Quarter-Fiscal-2027-Results',
+      points: [
+        ['Offices & staff areas', 'North America contract orders slipped 1.7% on a year earlier, and sales fell 5.3%.'],
+        ['Offices & staff areas', 'International contract orders (outside North America) jumped 17.3%, the strongest part of the business.'],
+        ['Offices & staff areas', 'Total orders rose 3.2% even though sales fell 3.4%, pointing to deliveries picking up in coming quarters.']
+      ] },
+    { company: 'Williams-Sonoma (B2B division)', what: 'Furniture and furnishings for hotels, restaurants, offices and other businesses, using brands such as Pottery Barn and West Elm', report: 'Q3 fiscal 2026 results and earnings call', date: '19 Nov 2026',
+      url: 'https://www.fool.com/earnings/call-transcripts/2026/11/19/williams-sonoma-wsm-q3-2026-earnings-call-transcript/',
+      points: [
+        ['Independent hotels', 'Business-to-business sales grew 15%, a record quarter, with hospitality the main driver.'],
+        ['Independent hotels', 'Named hotel projects with Hilton, Marriott, Rosewood and Under Canvas.'],
+        ['Cafés & restaurants', 'Also winning furniture contracts in food and beverage, alongside gaming, education and sports venues.'],
+        ['Residential construction', 'Management described the US housing market as getting worse, while furniture demand still grew.']
+      ] },
+    { company: 'Interface', what: 'Commercial flooring (carpet tile, LVT) for offices, hotels, education and healthcare, worldwide', report: 'Q3 2026 results and earnings call', date: '6 Nov 2026',
+      url: 'https://investors.interface.com/news/news-details/2026/Interface-Reports-Third-Quarter-2026-Results/default.aspx',
+      points: [
+        ['Offices & staff areas', 'Corporate office billings rose 2%, helped by renovation activity, demand for Class A space and people returning to the office.', 'https://www.tradingkey.com/news/transcripts/262294210-'],
+        ['Offices & staff areas', 'Orders in Europe, Africa, Asia and Australia fell 7% as the European economy softened.', 'https://ca.investing.com/news/company-news/interface-inc-tile-q3-2026-earnings-call-highlights-margin-expansion-and-doubledigit-eps--4940925']
+      ] },
+    { company: 'Kinnarps', what: 'Office and public-space furniture, Sweden-based, privately owned (no quarterly reports)', report: 'Latest annual accounts, fiscal year Sep 2024–Aug 2025 (filed Apr 2026)', date: 'Apr 2026',
+      url: 'https://www.ratsit.se/5564072964-Kinnarps_Sverige_Forsaljning_AB',
+      points: [
+        ['Offices & staff areas', 'Kinnarps\' Swedish sales company reported 7% lower revenue in its latest fiscal year (to Aug 2025). Older data than the listed companies; Kinnarps publishes no quarterly figures.']
+      ] },
+    { company: 'Hooker Furnishings', what: 'Furniture for homes and for hotels (project-based hospitality business), US', report: 'Q2 fiscal 2027 results (quarter to 2 Aug 2026)', date: '11 Sep 2026',
+      url: 'https://investors.hookerfurnishings.com/static-files/c6412235-a205-4aa6-8dde-638718ff0955',
+      points: [
+        ['Independent hotels', 'Results in its hospitality business reflected softer hotel industry demand and the timing of projects.'],
+        ['Independent hotels', 'Total order backlog was 6.2% higher than a year earlier, though hospitality orders swing with large individual projects.', 'https://www.sec.gov/Archives/edgar/data/1077688/000118518526003941/hoft10q080226.htm']
+      ] },
+    { company: 'Lodging Econometrics (hotel pipeline tracker)', what: 'Tracks hotel construction, renovation and conversion projects worldwide', report: 'Q2 2026 global pipeline report; Q3 2026 interview', date: 'Aug–Nov 2026',
+      url: 'https://lodgingmagazine.com/lodging-econometrics-global-hotel-construction-pipeline-reaches-record-high-project-count-in-q2-2026/',
+      points: [
+        ['Independent hotels', 'Hotel renovations and brand conversions worldwide reached 3,760 projects, up 8% on a year earlier; projects in early planning hit a record high.'],
+        ['Independent hotels', 'Around 4,300 US hotels face costly renovations, which pushes some owners to sell rather than refurbish.', 'https://www.youtube.com/watch?v=ddhYVXp3KCM']
+      ] },
+    { company: 'Middleby', what: 'Commercial kitchen and beverage equipment for restaurants, cafés and convenience stores, worldwide', report: 'Q3 2026 results and earnings call', date: '5 Nov 2026',
+      url: 'https://www.fool.com/earnings/call-transcripts/2026/11/05/middleby-corp-midd-q3-2026-earnings-call-transcript/',
+      points: [
+        ['Cafés & restaurants', 'Record quarter with 7.7% organic growth; customers\' new store opening pipeline for next year is described as the most robust in several years.'],
+        ['Cafés & restaurants', 'Casual and fast casual dining performed well; new store development by quick-service chains is increasingly international in 2027.', 'https://www.gurufocus.com/news/9177122/the-middleby-corp-midd-q3-2026-earnings-call-highlights-record-revenue-raised-guidance-and-aggressive-buybacks-signal-strong-momentum'],
+        ['Small independent retail', 'Convenience stores, where Middleby sells beverage, ice and rapid-cook equipment, also performed well.', 'https://www.gurufocus.com/news/9177122/the-middleby-corp-midd-q3-2026-earnings-call-highlights-record-revenue-raised-guidance-and-aggressive-buybacks-signal-strong-momentum']
+      ] },
+    { company: 'Brinker International / Chili\'s (restaurant chain, buyer side)', what: 'Restaurant operator; included as a signal of refurbishment demand from the buyer side', report: 'Fiscal 2026 results commentary', date: 'Sep 2026',
+      url: 'https://finance.yahoo.com/small-business/articles/chili-turnaround-clears-way-restaurant-124654173.html',
+      points: [
+        ['Cafés & restaurants', 'Chili\'s has 70 remodels in progress for fiscal 2027 and plans to renovate about 10% of its restaurants every year from fiscal 2028.']
+      ] },
+    { company: 'Mohawk Industries', what: 'Flooring for new homes, renovation and commercial buildings, US and Europe', report: 'Q3 2026 results and earnings call', date: '30 Oct 2026',
+      url: 'https://www.fool.com/earnings/call-transcripts/2026/10/30/mohawk-mhk-q3-2026-earnings-call-transcript/',
+      points: [
+        ['Residential construction', 'The US builder market keeps softening: single-family starts have fallen with higher mortgage rates and lower builder confidence.'],
+        ['Residential construction', 'Demand weakened at the end of the quarter and stayed soft in October, especially in the builder and multifamily channels.', 'https://www.tradingkey.com/news/transcripts/262261662-'],
+        ['Residential construction', 'In Europe, residential activity and showroom traffic remain weak, while commercial projects hold up better.', 'https://gloom.sh/stocks/mhk/transcripts/q3-2026']
+      ] },
+    { company: 'umdasch The Store Makers', what: 'Shopfitting and store interiors, Austria-based, privately owned', report: 'Project news', date: 'Aug–Nov 2026',
+      url: 'https://umdaschgroup.com/en/news-thema/umdasch-the-store-makers/',
+      points: [
+        ['Small independent retail', 'Recent projects are mostly modernisations of existing stores carried out while shops stay open (garden centres, pet stores, supermarkets), rather than new openings. No overall demand figures are published.']
+      ] },
+    { company: 'IndexBox (market tracker)', what: 'Market research on shopfitting materials', report: 'Customized shopfitting materials outlook', date: 'Jul 2026',
+      url: 'https://www.indexbox.io/blog/customized-shopfitting-materials-market-forecast-points-higher-toward-2035-driven-by-retail-experience-investments/',
+      points: [
+        ['Small independent retail', 'Estimates that retailers in North America and Europe remodel about 8–10% of their stores every year, a steady base of fit-out demand.']
+      ] },
+    { company: 'Interconnection Consulting (market tracker)', what: 'European office furniture market tracking', report: 'IC Market Tracking Office Furniture 2026 (press release)', date: 'Sep 2026',
+      url: 'https://www.interconnectionconsulting.com/en/news/european-office-furniture-grows-by-1-3-in-2026/',
+      points: [
+        ['Offices & staff areas', 'The European office furniture market is expected to grow 1.3% in 2026, after falling 3.7% in 2025.'],
+        ['Offices & staff areas', 'Germany, the largest market, edges down 0.6%; Poland and Romania grow fastest at around 7%.'],
+        ['Offices & staff areas', 'Sit-stand desks are the fastest-growing product group (+6.2%); storage barely grows.']
+      ] }
+  ],
+};
+const el = (tag, attrs = {}, text) => { const e = document.createElement(tag); Object.assign(e, attrs); if (text != null) e.textContent = text; return e; };
+const SECTOR_COLOR = {
+  'Residential construction': '#2F6DB5',
+  'Independent hotels': '#0E7C7E',
+  'Offices & staff areas': '#6B4AA6',
+  'Cafés & restaurants': '#B23A7A',
+  'Small independent retail': '#8B5A2B'
+};
+const tint = (hex, a) => { const n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')'; };
+const ICONS = {
+  'Residential construction': '<path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/>',
+  'Independent hotels': '<path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/>',
+  'Offices & staff areas': '<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2"/><path d="M11 21v-3h2v3"/>',
+  'Cafés & restaurants': '<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/>',
+  'Small independent retail': '<path d="M4 9 5.5 4h13L20 9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5 11v9h14v-9"/><path d="M10 20v-5h4v5"/>'
+};
+// ---- Confidence: computed from the indicator table, never set by hand ----
+// 1) Start from the number of indicators: 3+ = High, 2 = Medium, 1 = Low.
+// 2) One step down if the indicators point in different directions
+//    (indicators where "up" is bad, like bankruptcies, are counted reversed).
+// 3) One step down if any of the sector's sources is overdue (stale data).
+const REVERSED = ['Business bankruptcies'];
+const LEVELS = ['Low', 'Medium', 'High'];
+function sectorEvidence() {
+  const out = {}; let cur = '';
+  DATA.indicators.forEach(r => {
+    if (r[0]) cur = r[0];
+    (out[cur] = out[cur] || []).push(r);
+  });
+  const res = {};
+  Object.entries(out).forEach(([name, rows]) => {
+    const dirs = rows.map(r => {
+      let d = { '↑': 1, '→': 0, '↓': -1 }[r[5]];
+      return REVERSED.includes(r[1]) ? -d : d;
+    });
+    const mixed = dirs.includes(1) && dirs.includes(-1);
+    const stale = rows.some(r => /^Overdue/.test(r[8] || ''));
+    let lvl = rows.length >= 3 ? 2 : rows.length === 2 ? 1 : 0;
+    const reasons = [];
+    if (mixed) { lvl--; reasons.push('indicators point different ways'); }
+    if (stale) { lvl--; reasons.push('some data is overdue'); }
+    res[name] = { n: rows.length, level: Math.max(0, lvl), reasons };
+  });
+  return res;
+}
+const EVIDENCE = sectorEvidence();
+
+// Industry voices: by sector, then by company
+const vbs = document.getElementById('voicesBySector');
+DATA.sectors.forEach(sec => {
+  const items = [];
+  DATA.voices.forEach(v => v.points.forEach(([sector, text, link]) => { if (sector === sec.name) items.push({ v, text, link }); }));
+  const col = SECTOR_COLOR[sec.name] || '#1F2A44';
+  const box = el('div', { className: 'card' }); box.style.borderLeft = '0'; box.style.borderTop = '5px solid ' + col;
+  const h = el('h2'); h.style.display = 'flex'; h.style.alignItems = 'center'; h.style.gap = '10px'; h.style.color = col;
+  const ic = el('span'); ic.style.cssText = 'width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:' + tint(col, .12);
+  ic.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="' + col + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[sec.name] || '') + '</svg>';
+  const nComp = new Set(items.map(i => i.v.company)).size;
+  h.append(ic, document.createTextNode(sec.name)); box.append(h);
+  box.append(el('span', { className: 'note', style: 'margin:-6px 0 4px' }, nComp + ' compan' + (nComp === 1 ? 'y' : 'ies') + ' / trackers · ' + items.length + ' points'));
+  if (!items.length) { box.append(el('p', { className: 'note', style: 'margin:0' }, 'No listed furniture company comments directly on this sector in its latest report.')); vbs.append(box); return; }
+  const ul = el('ul'); ul.style.cssText = 'margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font-size:15px;line-height:1.45';
+  items.forEach(({ v, text, link }) => {
+    const li = el('li'); li.append(document.createTextNode(text + ' '));
+    const a = el('a', { href: link || v.url, target: '_blank', rel: 'noopener noreferrer' }, v.company.split(' (')[0] + ', ' + v.date);
+    a.style.fontSize = '13px'; li.append(a); ul.append(li);
+  });
+  box.append(ul); vbs.append(box);
+});
+const vbc = document.getElementById('voicesByCompany');
+DATA.voices.forEach(v => {
+  const c = el('div', { className: 'card' });
+  c.append(el('h2', {}, v.company), el('span', { className: 'pub' }, v.what));
+  const dl = el('dl');
+  dl.append(el('dt', {}, 'Latest report'), el('dd', {}, v.report));
+  dl.append(el('dt', {}, 'Published'), el('dd', {}, v.date));
+  const dd = el('dd'); dd.append(el('a', { href: v.url, target: '_blank', rel: 'noopener noreferrer' }, 'Open source'));
+  dl.append(el('dt', {}, 'Source'), dd);
+  const sectorsCovered = [...new Set(v.points.map(p => p[0]))].join(', ');
+  dl.append(el('dt', {}, 'Sectors'), el('dd', {}, sectorsCovered));
+  const extra = [...new Set(v.points.map(p => p[2]).filter(Boolean))];
+  if (extra.length) { const d2 = el('dd'); extra.forEach((u, i) => { if (i) d2.append(document.createTextNode(' · ')); d2.append(el('a', { href: u, target: '_blank', rel: 'noopener noreferrer' }, 'Source ' + (i + 2))); }); dl.append(el('dt', {}, 'More sources'), d2); }
+  c.append(dl); vbc.append(c);
+});
+
+</script>
+</body>
+</html>
