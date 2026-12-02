@@ -142,8 +142,9 @@
       </div>
       <div class="card howto">
         <h2>How to read it</h2>
-        <p><b>Colours</b> only identify the sector (blue, teal, purple, pink, brown). They do not mean good or bad.</p>
-        <p><b>Arrows</b> show which way the latest number moved: ↑ up, → flat, ↓ down.</p>
+        <p><b>Colours</b> of the boxes only identify the sector (blue, teal, purple, pink, brown).</p>
+        <p><b>Big arrows</b> are coloured by direction only: <span style="color:#1F8A5B;font-weight:700">↑ up</span>, <span style="color:#6B7685;font-weight:700">→ flat</span>, <span style="color:#C2502E;font-weight:700">↓ down</span>.</p>
+        <p>On the Indicators tab, arrows stay grey and simply show which way each number moved.</p>
         <p><b>Confidence</b> is worked out from the data, not set by hand: 3+ indicators start at High, 2 at Medium, 1 at Low. It drops one step if the indicators point different ways, and one step if any source is overdue.</p>
         <p><b>Our reading</b> (Expanding, Flat, Mixed, Softening, Contracting) is a judgement that sums up the sector's indicators. The underlying numbers and comparisons are on the Indicators tab, so you can form your own view.</p>
         <a href="#indicators" data-goto="indicators" style="font-size:14px;font-weight:600">See all indicators →</a>
@@ -354,6 +355,9 @@ DATA.sectors.forEach(s => {
   icon.innerHTML = '<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[s.name] || '') + '</svg>';
   head.append(icon, el('span', { className: 'name' }, s.name));
   const arr = el('span', { className: 'arrow' }, s.arrow); arr.setAttribute('aria-hidden', 'true');
+  // Arrow colour = direction only (same colour for the same direction, always).
+  const dirCol = { '↑': '#1F8A5B', '→': '#6B7685', '↓': '#C2502E' }[s.arrow] || '#4A5568';
+  arr.style.color = dirCol;
   const movedWord = { '↑': 'Moving up', '→': 'Holding steady', '↓': 'Moving down' }[s.arrow];
   const reading = el('span', { className: 'signal' }); reading.append(el('small', {}, 'Our reading: '), document.createTextNode(s.signal));
   const ev = EVIDENCE[s.name] || { n: 0, level: 0, reasons: [] };
@@ -364,7 +368,8 @@ DATA.sectors.forEach(s => {
   conf.append(el('span', { className: 'basis' }, 'Based on ' + ev.n + ' indicator' + (ev.n === 1 ? '' : 's')), el('span', { className: 'cl' }));
   conf.lastChild.append(meter, confText);
   if (ev.reasons.length) conf.append(el('span', { className: 'why' }, 'Lower because ' + ev.reasons.join(' and ') + '.'));
-  tile.append(head, arr, el('span', { className: 'moved' }, movedWord), reading, el('span', { className: 'text' }, s.text), conf);
+  const moved = el('span', { className: 'moved' }, movedWord); moved.style.color = dirCol;
+  tile.append(head, arr, moved, reading, el('span', { className: 'text' }, s.text), conf);
   tiles.append(tile);
 });
 
