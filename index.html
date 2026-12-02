@@ -51,12 +51,14 @@
   .tile .moved{font-size:13px;font-weight:600;color:#4A5568;margin-top:-4px}
 
   .table{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
-  .tr{display:grid;grid-template-columns:2fr 3fr 1fr 1.2fr 1fr 0.6fr 2.4fr;gap:12px;padding:10px 20px;border-top:1px solid #E6EAF0;font-size:15px;align-items:center;min-width:900px}
+  .tr{display:grid;grid-template-columns:1.8fr 2.6fr 0.9fr 1.1fr 0.9fr 0.5fr 2.3fr 1.5fr;gap:12px;padding:10px 20px;border-top:1px solid #E6EAF0;font-size:15px;align-items:center;min-width:1100px}
   .tr.head{background:var(--navy);color:#fff;font-size:14px;font-weight:700;border-top:0;padding:12px 20px}
   .tr .sector{font-weight:700;color:var(--navy)}
   .tr .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
   .tr .arr{text-align:center;font-size:20px;font-weight:700}
   .tr .ctx{font-size:14px;color:var(--body)}
+  .tr .next{font-size:14px;font-weight:600;color:var(--ink)}
+  .tr .next.overdue{color:#8A5F00}
   .note{font-size:14px;color:var(--muted)}
 
   .method{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
@@ -120,10 +122,10 @@
   <section id="indicators" hidden>
     <h1>Indicator lights</h1>
     <div class="table" style="margin-top:18px">
-      <div class="tr head"><span>Sector</span><span>Indicator</span><span>Region</span><span>Period</span><span style="text-align:right">Latest</span><span style="text-align:center">Moved</span><span>Context</span></div>
+      <div class="tr head"><span>Sector</span><span>Indicator</span><span>Region</span><span>Period</span><span style="text-align:right">Latest</span><span style="text-align:center">Moved</span><span>Context</span><span>Next release</span></div>
       <div id="rows"></div>
     </div>
-    <p class="note">"Moved" shows the direction of the latest change. "Context" gives a comparison that helps read the number: the growth line for PMIs (50), the change on a year earlier, or the previous reading. No colours or scores are added on top. Click an indicator name to open its source.</p>
+    <p class="note">"Moved" shows the direction of the latest change. "Context" gives a comparison that helps read the number: the growth line for PMIs (50), the change on a year earlier, or the previous reading. No colours or scores are added on top. Click an indicator name to open its source. "Next release": exact dates are from the publishers' own calendars; ≈ means estimated from the usual schedule; "Overdue" means the release normally would have appeared by now.</p>
   </section>
 
   <section id="methodology" hidden>
@@ -158,27 +160,28 @@ const DATA = {
     { name: 'Small independent retail', signal: 'Softening', arrow: '↓',
       text: 'EU retail volumes fell in September and US business applications dropped; EU bankruptcies remain high.' }
   ],
-  // [sector, indicator, region, period, latest value, arrow, context, source link]
+  // [sector, indicator, region, period, latest value, arrow, context, source link, next release]
+  // Next release: exact dates come from the publishers' calendars; ≈ = estimated from the usual schedule.
   indicators: [
-    ['Residential construction', 'Construction PMI (total activity)', 'Euro area', 'Oct 2026', '42.5', '↓', 'Below 50 = shrinking · Sep: 43.4', 'https://www.pmi.spglobal.com'],
-    ['', 'Housing starts (annual rate)', 'US', 'Oct 2026', '1,309k', '↑', '+9.9% on Sep · +2.8% on a year ago', 'https://www.census.gov/construction/nrc'],
-    ['', 'Building permits (annual rate)', 'US', 'Oct 2026', '1,295k', '↓', '−7.4% on Sep · −8.7% on a year ago; lowest since 2020', 'https://www.census.gov/construction/nrc'],
-    ['Independent hotels', 'International tourist arrivals', 'Global', 'H1 2026', '+0.4%', '→', 'Change on H1 2025', 'https://www.untourism.int/un-tourism-world-tourism-barometer-data'],
-    ['', 'Nights in tourist accommodation', 'EU', 'H1 2026', '1,321m', '↑', '+1.7% on H1 2025', 'https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nim/default/table'],
-    ['Offices & staff areas', 'Global composite PMI', 'Global', 'Oct 2026', '53.2', '↓', 'Above 50 = growing · Sep: 54.3', 'https://www.pmi.spglobal.com'],
-    ['', 'Composite PMI (flash)', 'Euro area', 'Nov 2026', '51.7', '→', 'Above 50 = growing · Oct: 51.7', 'https://www.pmi.spglobal.com'],
-    ['', 'Office attendance (badge data)', 'US', 'Week of 9 Nov', '56.5%', '↑', 'Share of pre-2020 level · +0.1 pt on previous week', 'https://www.kastle.com/safety-wellness/getting-america-back-to-work/'],
-    ['Cafés & restaurants', 'Restaurant and bar sales, $bn/month', 'US', 'Oct 2026', '$92.9bn', '→', '+0.2% on Sep (−0.3% after inflation) · +3.2% real on a year ago', 'https://www.census.gov/retail/index.html'],
-    ['', 'New accommodation & food businesses', 'EU', 'Q2 2026', '−3.4%', '↓', 'Change on Q1 2026', 'https://ec.europa.eu/eurostat/databrowser/view/sts_rb_q/default/table'],
-    ['Small independent retail', 'Retail trade volume, y/y', 'Euro area', 'Sep 2026', '+0.4%', '↓', 'Change on Sep 2025 · −0.7% on Aug', 'https://ec.europa.eu/eurostat/databrowser/view/sts_trtu_m/default/table'],
-    ['', 'New business applications', 'US', 'Oct 2026', '501,609', '↓', '−6.0% on Sep', 'https://www.census.gov/econ/bfs/index.html'],
-    ['', 'Business bankruptcies', 'EU', 'Q2 2026', '+5.7%', '↑', 'Change on Q1 2026 · highest level since 2019', 'https://ec.europa.eu/eurostat/databrowser/view/sts_rb_q/default/table']
+    ['Residential construction', 'Construction PMI (total activity)', 'Euro area', 'Oct 2026', '42.5', '↓', 'Below 50 = shrinking · Sep: 43.4', 'https://www.pmi.spglobal.com', '≈ 4 Dec (Nov data)'],
+    ['', 'Housing starts (annual rate)', 'US', 'Oct 2026', '1,309k', '↑', '+9.9% on Sep · +2.8% on a year ago', 'https://www.census.gov/construction/nrc', '17 Dec (Nov data)'],
+    ['', 'Building permits (annual rate)', 'US', 'Oct 2026', '1,295k', '↓', '−7.4% on Sep · −8.7% on a year ago; lowest since 2020', 'https://www.census.gov/construction/nrc', '17 Dec (Nov data)'],
+    ['Independent hotels', 'International tourist arrivals', 'Global', 'H1 2026', '+0.4%', '→', 'Change on H1 2025', 'https://www.untourism.int/un-tourism-world-tourism-barometer-data', 'Overdue: Jan–Sep edition'],
+    ['', 'Nights in tourist accommodation', 'EU', 'H1 2026', '1,321m', '↑', '+1.7% on H1 2025', 'https://ec.europa.eu/eurostat/databrowser/view/tour_occ_nim/default/table', 'Monthly; see Eurostat calendar'],
+    ['Offices & staff areas', 'Global composite PMI', 'Global', 'Oct 2026', '53.2', '↓', 'Above 50 = growing · Sep: 54.3', 'https://www.pmi.spglobal.com', '≈ 3 Dec (Nov data)'],
+    ['', 'Composite PMI (flash)', 'Euro area', 'Nov 2026', '51.7', '→', 'Above 50 = growing · Oct: 51.7', 'https://www.pmi.spglobal.com', '≈ 3 Dec (Nov final)'],
+    ['', 'Office attendance (badge data)', 'US', 'Week of 9 Nov', '56.5%', '↑', 'Share of pre-2020 level · +0.1 pt on previous week', 'https://www.kastle.com/safety-wellness/getting-america-back-to-work/', 'Weekly'],
+    ['Cafés & restaurants', 'Restaurant and bar sales, $bn/month', 'US', 'Oct 2026', '$92.9bn', '→', '+0.2% on Sep (−0.3% after inflation) · +3.2% real on a year ago', 'https://www.census.gov/retail/index.html', '16 Dec (Nov data)'],
+    ['', 'New accommodation & food businesses', 'EU', 'Q2 2026', '−3.4%', '↓', 'Change on Q1 2026', 'https://ec.europa.eu/eurostat/databrowser/view/sts_rb_q/default/table', 'Overdue: Q3 2026'],
+    ['Small independent retail', 'Retail trade volume, y/y', 'Euro area', 'Sep 2026', '+0.4%', '↓', 'Change on Sep 2025 · −0.7% on Aug', 'https://ec.europa.eu/eurostat/databrowser/view/sts_trtu_m/default/table', '≈ early Dec (Oct data)'],
+    ['', 'New business applications', 'US', 'Oct 2026', '501,609', '↓', '−6.0% on Sep', 'https://www.census.gov/econ/bfs/index.html', '11 Dec (Nov data)'],
+    ['', 'Business bankruptcies', 'EU', 'Q2 2026', '+5.7%', '↑', 'Change on Q1 2026 · highest level since 2019', 'https://ec.europa.eu/eurostat/databrowser/view/sts_rb_q/default/table', 'Overdue: Q3 2026']
   ],
   releases: [
     ['≈ 3 Dec', 'Global and eurozone composite PMI (Nov final)'],
     ['≈ 4 Dec', 'Eurozone construction PMI; Eurostat retail trade (Oct)'],
     ['11 Dec', 'US business applications (Nov)'],
-    ['≈ mid Dec', 'US retail & food services sales (Nov)'],
+    ['16 Dec', 'US retail & food services sales (Nov)'],
     ['17 Dec', 'US housing starts and permits (Nov)'],
     ['Overdue', 'Eurostat Q3 registrations & bankruptcies; UN Tourism Jan–Sep']
   ],
@@ -265,7 +268,8 @@ DATA.indicators.forEach(r => {
   const name = el('span'); name.append(el('a', { href: r[7], target: '_blank', rel: 'noopener noreferrer', title: 'Open source' }, r[1]));
   row.append(el('span', { className: 'sector' }, r[0]), name, el('span', {}, r[2]), el('span', {}, r[3]), el('span', { className: 'num' }, r[4]));
   const a = el('span', { className: 'arr' }, r[5]); a.style.color = '#4A5568'; a.setAttribute('aria-hidden', 'true');
-  row.append(a, el('span', { className: 'ctx' }, r[6])); rows.append(row);
+  const nx = el('span', { className: 'next' + (/^Overdue/.test(r[8]) ? ' overdue' : '') }, r[8]);
+  row.append(a, el('span', { className: 'ctx' }, r[6]), nx); rows.append(row);
 });
 
 const meth = document.getElementById('method');
