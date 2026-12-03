@@ -61,6 +61,10 @@
   .releases span{font-size:14px;color:var(--body)}
   .howto{flex:0 0 360px}
   .howto p{margin:0;font-size:14px;line-height:1.5;color:var(--body)}
+  .tile .geo{display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;margin-top:-2px;min-height:58px}
+  .tile .geo .chip{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--body);background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 9px 3px 4px}
+  .tile .geo svg{display:block;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+  .tile .geo svg.globe{box-shadow:none}
   .tile .moved{font-size:13px;font-weight:600;color:#4A5568;margin-top:-4px}
 
   .table{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
@@ -276,6 +280,23 @@ const ICONS = {
   'Cafés & restaurants': '<path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3c0 1.5 1 1.5 1 3M12 3c0 1.5 1 1.5 1 3"/>',
   'Small independent retail': '<path d="M4 9 5.5 4h13L20 9"/><path d="M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5 11v9h14v-9"/><path d="M10 20v-5h4v5"/>'
 };
+// ---- Coverage: flags per sector, read from the Region column of the indicator table ----
+// Add a new region here if a source with another country is added later.
+const US_STRIPES = Array.from({ length: 7 }, (_, i) => '<rect y="' + (i * 2 * 14 / 13).toFixed(2) + '" width="22" height="' + (14 / 13).toFixed(2) + '" fill="#B22234"/>').join('');
+const EU_STARS = Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6; return '<circle cx="' + (11 + 4.2 * Math.sin(a)).toFixed(2) + '" cy="' + (7 - 4.2 * Math.cos(a)).toFixed(2) + '" r="0.75" fill="#FFCC00"/>'; }).join('');
+const FLAGS = {
+  us: '<svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><rect width="22" height="14" fill="#fff"/>' + US_STRIPES + '<rect width="9.5" height="7.54" fill="#3C3B6E"/></svg>',
+  eu: '<svg width="22" height="14" viewBox="0 0 22 14" aria-hidden="true"><rect width="22" height="14" fill="#003399"/>' + EU_STARS + '</svg>',
+  globe: '<svg class="globe" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F2A44" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>'
+};
+const REGION_FLAG = { 'US': ['us', 'US'], 'EU': ['eu', 'EU'], 'Euro area': ['eu', 'Euro area'], 'Global': ['globe', 'Global'] };
+function sectorRegions() {
+  const out = {}; let cur = '';
+  DATA.indicators.forEach(r => { if (r[0]) cur = r[0]; (out[cur] = out[cur] || []); if (!out[cur].includes(r[2])) out[cur].push(r[2]); });
+  return out;
+}
+const REGIONS = sectorRegions();
+
 // ---- Confidence: computed from the indicator table, never set by hand ----
 // 1) Start from the number of indicators: 3+ = High, 2 = Medium, 1 = Low.
 // 2) One step down if the indicators point in different directions
@@ -330,7 +351,15 @@ DATA.sectors.forEach(s => {
   conf.lastChild.append(meter, confText);
   if (ev.reasons.length) conf.append(el('span', { className: 'why' }, 'Lower because ' + ev.reasons.join(' and ') + '.'));
   const moved = el('span', { className: 'moved' }, movedWord); moved.style.color = dirCol;
-  tile.append(head, arr, moved, reading, el('span', { className: 'text' }, s.text), conf);
+  const geo = el('div', { className: 'geo' });
+  geo.setAttribute('aria-label', 'Data covers: ' + (REGIONS[s.name] || []).join(', '));
+  (REGIONS[s.name] || []).forEach(reg => {
+    const [key, label] = REGION_FLAG[reg] || [null, reg];
+    const chip = el('span', { className: 'chip', title: 'Data covers: ' + label });
+    if (key) chip.insertAdjacentHTML('beforeend', FLAGS[key]);
+    chip.append(document.createTextNode(label)); geo.append(chip);
+  });
+  tile.append(head, geo, arr, moved, reading, el('span', { className: 'text' }, s.text), conf);
   tiles.append(tile);
 });
 
