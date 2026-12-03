@@ -70,6 +70,9 @@
   .table{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow-x:auto}
   .tr{display:grid;grid-template-columns:1.8fr 2.6fr 0.9fr 1.1fr 0.9fr 0.5fr 2.3fr 1.5fr;gap:12px;padding:10px 20px;border-top:1px solid #E6EAF0;font-size:15px;align-items:center;min-width:1100px}
   .tr.head{background:var(--navy);color:#fff;font-size:14px;font-weight:700;border-top:0;padding:12px 20px}
+  .tr .reg{display:flex;align-items:center;gap:7px;white-space:nowrap}
+  .tr .reg svg{display:block;flex:0 0 auto;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+  .tr .reg svg.globe{box-shadow:none}
   .tr .sector{font-weight:700;color:var(--navy)}
   .tr .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
   .tr .arr{text-align:center;font-size:20px;font-weight:700}
@@ -370,7 +373,11 @@ const rows = document.getElementById('rows');
 DATA.indicators.forEach(r => {
   const row = el('div', { className: 'tr' });
   const name = el('span'); name.append(el('a', { href: r[7], target: '_blank', rel: 'noopener noreferrer', title: 'Open source' }, r[1]));
-  row.append(el('span', { className: 'sector' }, r[0]), name, el('span', {}, r[2]), el('span', {}, r[3]), el('span', { className: 'num' }, r[4]));
+  const regCell = el('span', { className: 'reg' });
+  const [rk, rl] = REGION_FLAG[r[2]] || [null, r[2]];
+  if (rk) regCell.insertAdjacentHTML('beforeend', FLAGS[rk]);
+  regCell.append(document.createTextNode(r[2]));
+  row.append(el('span', { className: 'sector' }, r[0]), name, regCell, el('span', {}, r[3]), el('span', { className: 'num' }, r[4]));
   const a = el('span', { className: 'arr' }, r[5]); a.style.color = '#4A5568'; a.setAttribute('aria-hidden', 'true');
   const nx = el('span', { className: 'next' + (/^Overdue/.test(r[8]) ? ' overdue' : '') }, r[8]);
   row.append(a, el('span', { className: 'ctx' }, r[6]), nx); rows.append(row);
