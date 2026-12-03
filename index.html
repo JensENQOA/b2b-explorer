@@ -299,6 +299,8 @@ function sectorRegions() {
   return out;
 }
 const REGIONS = sectorRegions();
+// Cockpit shows one EU chip per sector: when a sector has both 'Euro area' and 'EU', keep 'EU' (it includes the euro area).
+Object.keys(REGIONS).forEach(k => { if (REGIONS[k].includes('EU')) REGIONS[k] = REGIONS[k].filter(r => r !== 'Euro area'); });
 
 // ---- Confidence: computed from the indicator table, never set by hand ----
 // 1) Start from the number of indicators: 3+ = High, 2 = Medium, 1 = Low.
